@@ -1,17 +1,17 @@
-// Home page: one product, two shelves. Before the fix it lands with building supplies, after it with the drinks.
+// Home page: one product, two shelves. A wipe moves between my model's mistake and the fix.
 (function () {
   var demo = document.querySelector("[data-demo]");
   if (!demo) return;
   var say = demo.querySelector("[data-demo-say]");
   var buttons = Array.prototype.slice.call(demo.querySelectorAll("[data-demo-to]"));
   var text = {
-    before: "The label was in German, and my AI put buttermilk with the building supplies.",
+    before: "I asked my AI where this goes. The label was in German, so it said building supplies.",
     after: say.textContent
   };
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, touched = false;
 
   function show(state, move) {
-    demo.classList.toggle("is-moving", move);
+    demo.classList.toggle("is-still", !move);
     demo.setAttribute("data-state", state);
     say.textContent = text[state];
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-demo-to") === state)); });
@@ -31,6 +31,6 @@
     if (!e[0].isIntersecting) return;
     seen.disconnect();
     setTimeout(function () { if (!touched) show("after", true); }, 4500);
-  }, { threshold: 0.6 });
-  seen.observe(demo.querySelector("svg"));
+  }, { threshold: 0.5 });
+  seen.observe(demo.querySelector(".scenes"));
 })();

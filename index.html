@@ -14,14 +14,19 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="I build AI projects and test if they really work. A drawing of a carton of buttermilk on a shelf of drinks.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#141c33">
+  <meta name="theme-color" content="#2b50ea">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="assets/home/hero-after.webp" media="(min-width: 1081px) and (min-aspect-ratio: 29/20)">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to my projects</a>
-  <div class="night">
+  <section class="hero" data-demo data-state="after" aria-label="Introduction">
+    <div class="scenes">
+      <div class="scene scene--before"><picture><source media="(max-width: 1080px), (max-aspect-ratio: 29/20)" srcset="assets/home/hero-before-tall.webp"><img src="assets/home/hero-before.webp" width="2208" height="1140" alt="A carton labelled Mango buttermilch on a red shelf between a paint tin and bricks. The shelf tag says Building supplies, with a cross."></picture></div>
+      <div class="scene scene--after"><picture><source media="(max-width: 1080px), (max-aspect-ratio: 29/20)" srcset="assets/home/hero-after-tall.webp"><img src="assets/home/hero-after.webp" width="2208" height="1140" alt="The same carton, now labelled Mango buttermilk, on a blue shelf between a bottle and cans. The shelf tag says Drinks, with a tick."></picture></div>
+    </div>
     <div class="wrap">
       <header class="site-header">
         <a class="site-name" href="./">Raghvendra Rao Koduri</a>
@@ -31,91 +36,48 @@
           <a href="https://www.linkedin.com/in/raghvendra-rao-koduri-6b339595/">LinkedIn</a>
         </nav>
       </header>
-      <div class="hero">
-        <div class="hero__say">
-          <h1>I build AI projects and test if they really work.</h1>
-          <p>Hi, I'm Raghvendra. I've been an Android engineer for 7+ years, and I'm now moving into AI.</p>
-          <p class="hero__links"><a class="button" href="#projects">See my projects</a><a href="https://www.linkedin.com/in/raghvendra-rao-koduri-6b339595/">Message me on LinkedIn</a></p>
-        </div>
-        <section class="demo" data-demo data-state="after" aria-labelledby="demo-title">
-          <h2 class="demo__title" id="demo-title">I asked my AI: which shelf does this product go on?</h2>
-          <svg viewBox="0 0 560 392" aria-hidden="true">
-            <!-- top shelf: building supplies -->
-            <g>
-              <rect class="goods" x="34" y="83" width="74" height="82" rx="4"/><rect class="goods-3" x="34" y="104" width="74" height="30"/><rect class="goods-2" x="28" y="75" width="86" height="11" rx="4"/><path class="goods-line" d="M40 76C44 38 98 38 102 76" style="stroke:#6f80b8"/>
-              <path class="goods-2" d="M132 78q-5-9 3-14l10 5 12-6 12 6 12-6 12 6 8-4q8 5 4 13-5 44 4 87H127q9-43 5-87Z"/><rect class="goods" x="144" y="100" width="48" height="34" rx="3"/>
-              <g class="goods"><rect x="352" y="139" width="56" height="26" rx="2"/><rect x="411" y="139" width="56" height="26" rx="2"/><rect x="470" y="139" width="56" height="26" rx="2"/><rect x="440" y="81" width="56" height="26" rx="2"/></g>
-              <g class="goods-2"><rect x="381" y="110" width="56" height="26" rx="2"/><rect x="440" y="110" width="56" height="26" rx="2"/></g>
-            </g>
-            <rect class="strip" x="8" y="165" width="544" height="36" rx="3"/>
-            <text class="strip-name" x="26" y="189">Building supplies</text>
-            <text class="verdict no" x="534" y="189" text-anchor="end">✕ Wrong shelf</text>
-            <!-- bottom shelf: drinks -->
-            <g>
-              <path class="goods-2" d="M44 355V282q0-14 9-23V232h18v27q9 9 9 23v73Z"/><rect class="goods-3" x="44" y="296" width="36" height="28"/><rect class="goods" x="51" y="224" width="22" height="11" rx="3"/>
-              <path class="goods" d="M104 355V282q0-14 9-23V232h18v27q9 9 9 23v73Z"/><rect class="goods-3" x="104" y="296" width="36" height="28"/><rect class="goods-2" x="111" y="224" width="22" height="11" rx="3"/>
-              <rect class="goods-2" x="164" y="285" width="42" height="70" rx="7"/><rect class="goods" x="164" y="303" width="42" height="26"/>
-              <rect class="goods-2" x="354" y="285" width="42" height="70" rx="7"/><rect class="goods" x="354" y="303" width="42" height="26"/>
-              <rect class="goods" x="404" y="285" width="42" height="70" rx="7"/><rect class="goods-3" x="404" y="303" width="42" height="26"/>
-              <path class="goods-2" d="M470 355V268l10-16V238h36v14l10 16v87Z"/><rect class="goods" x="474" y="229" width="48" height="12" rx="3"/><rect class="goods-3" x="470" y="288" width="56" height="34"/>
-            </g>
-            <rect class="strip" x="8" y="355" width="544" height="36" rx="3"/>
-            <text class="strip-name" x="26" y="379">Drinks</text>
-            <text class="verdict yes" x="534" y="379" text-anchor="end">✓ Right shelf</text>
-            <!-- the product -->
-            <g class="carton">
-              <path d="M232 62l16-28h64l16 28Z" fill="#e6b91f"/><rect x="246" y="22" width="68" height="14" rx="2" fill="#ffe278"/><rect x="232" y="62" width="96" height="103" rx="2" fill="#ffd43b"/><rect x="238" y="80" width="84" height="52" rx="3" fill="#fff"/>
-              <g class="carton-de" text-anchor="middle"><text x="280" y="102">Mango-</text><text x="280" y="120">buttermilch</text></g>
-              <g class="carton-en" text-anchor="middle"><text x="280" y="102">Mango</text><text x="280" y="120">buttermilk</text></g>
-            </g>
-          </svg>
-          <div class="demo__foot">
-            <div class="switch" role="group" aria-label="Before or after my fix">
-              <button type="button" data-demo-to="before" aria-pressed="false">Before</button>
-              <button type="button" data-demo-to="after" aria-pressed="true">After</button>
-            </div>
-            <p class="demo__say" data-demo-say aria-live="polite">I had another AI rewrite the label in plain English first. Now it goes with the drinks.</p>
-          </div>
-        </section>
-      </div>
+      <h1 class="poster">I build AI projects and test if they really work.</h1>
+      <p class="hero__sub">Hi, I'm Raghvendra. Android engineer for 7+ years, now moving into AI.</p>
+      <p class="hero__links"><a class="button" href="#projects">See my projects</a><a href="https://www.linkedin.com/in/raghvendra-rao-koduri-6b339595/">Message me on LinkedIn</a></p>
     </div>
-  </div>
+    <div class="demo">
+      <div class="switch" role="group" aria-label="Before or after my fix">
+        <button type="button" data-demo-to="before" aria-pressed="false">Before</button>
+        <button type="button" data-demo-to="after" aria-pressed="true">After</button>
+      </div>
+      <p data-demo-say aria-live="polite">Then I had another AI rewrite the label in plain English. Now it goes with the drinks.</p>
+    </div>
+  </section>
 
   <main class="wrap">
     <section class="section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
+      <h2 class="poster" id="projects-title">Projects</h2>
       <div class="projects">
-        <article class="project">
+        <article class="project project--lead">
+          <a class="tile" href="projects/catalog-curation/" tabindex="-1" aria-hidden="true"><img src="assets/home/sort.webp" width="1980" height="945" loading="lazy" alt=""></a>
           <div>
             <h3>Can AI put shop products on the right shelf?</h3>
-            <p>I used 25,000 real products and 141 shelves. My first neural network got about 1 in 4 right. I found out why, fixed it, and now it gets more than half right. Next I'm testing Llama, trained on the same shop.</p>
+            <p>I tried it with 25,000 real products and 141 shelves. My first attempt did badly, so I found out why and fixed it.</p>
+            <dl class="ba "><div><dt>of 100 right, first try</dt><dd>26</dd></div><div><dt>of 100 right, now</dt><dd>54</dd></div></dl>
             <a class="project__link" href="projects/catalog-curation/">Read the full story</a>
           </div>
-          <div>
-            <p class="bars-title">Products on the right shelf, out of 100</p>
-            <ul class="bars"><li class="bar "><span>My first neural network</span><span class="bar__track"><span class="bar__fill" style="width:26.0%"></span></span><span class="bar__value">26</span></li><li class="bar good"><span>After my fixes</span><span class="bar__track"><span class="bar__fill" style="width:54.0%"></span></span><span class="bar__value">54</span></li></ul>
-          </div>
         </article>
-        <article class="project">
+        <article class="project ">
+          <a class="tile" href="https://github.com/raghu619/stylesense-rag" tabindex="-1" aria-hidden="true"><img src="assets/home/budget.webp" width="1330" height="997" loading="lazy" alt=""></a>
           <div>
             <h3>Can a shopping assistant stick to your budget?</h3>
-            <p>Mine couldn't. When I asked for something under 1,500 rupees, it brought back things that cost more. I changed how it looks up prices, and now it stays inside the budget.</p>
+            <p>Mine couldn't. I asked for something under 1,500 rupees and it brought back things that cost more. So I changed how it looks up prices.</p>
+            <dl class="ba "><div><dt>results over budget, before</dt><dd>14</dd></div><div><dt>after</dt><dd>0</dd></div></dl>
             <a class="project__link" href="https://github.com/raghu619/stylesense-rag">See the code on GitHub</a>
           </div>
-          <div>
-            <p class="bars-title">Results over the budget, in my test</p>
-            <ul class="bars"><li class="bar "><span>Before</span><span class="bar__track"><span class="bar__fill" style="width:100.0%"></span></span><span class="bar__value">14</span></li><li class="bar good"><span>After</span><span class="bar__track"></span><span class="bar__value">0</span></li></ul>
-          </div>
         </article>
-        <article class="project">
+        <article class="project ">
+          <a class="tile" href="https://github.com/raghu619/llm-code-porting-eval" tabindex="-1" aria-hidden="true"><img src="assets/home/kotlin.webp" width="1330" height="997" loading="lazy" alt=""></a>
           <div>
             <h3>Which AI is best at turning Java into Kotlin?</h3>
-            <p>I gave four AI models the same code to convert, then ran what they wrote. Three of them passed every time. The cheapest one failed a third of its runs.</p>
+            <p>I gave four AI models the same code to convert, then ran what they wrote. The cheapest one failed a third of its runs.</p>
+            <dl class="ba ba--even"><div><dt>runs passed: Claude, Gemini, GPT-5 mini</dt><dd>9/9</dd></div><div><dt>Qwen3 Coder, the cheapest</dt><dd>6/9</dd></div></dl>
             <a class="project__link" href="https://github.com/raghu619/llm-code-porting-eval">See the code on GitHub</a>
-          </div>
-          <div>
-            <p class="bars-title">Runs that passed, out of 9</p>
-            <ul class="bars"><li class="bar good"><span>Claude, Gemini and GPT-5 mini</span><span class="bar__track"><span class="bar__fill" style="width:100.0%"></span></span><span class="bar__value">9 each</span></li><li class="bar "><span>Qwen3 Coder, the cheapest</span><span class="bar__track"><span class="bar__fill" style="width:66.7%"></span></span><span class="bar__value">6</span></li></ul>
           </div>
         </article>
       </div>
@@ -123,16 +85,15 @@
     </section>
 
     <section class="section" id="explainers" aria-labelledby="explainers-title">
-      <h2 id="explainers-title">How AI works, in pictures</h2>
-      <p class="section__intro">I draw the things I learn. You can play with both of these.</p>
+      <h2 class="poster" id="explainers-title">How AI works, in pictures</h2>
       <div class="explainers">
         <article class="explainer">
-          <a class="explainer__img" href="notes/deep-neural-network/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 560 290" aria-hidden="true"><rect width="560" height="290" fill="#141c33"/><path d="M206 65C290 65 280 145 352 145" fill="none" stroke="#6f80b8" stroke-width="5"/><path d="M206 145C290 145 280 145 352 145" fill="none" stroke="#6f80b8" stroke-width="9"/><path d="M206 225C290 225 280 145 352 145" fill="none" stroke="#6f80b8" stroke-width="3"/><rect x="46" y="42" width="160" height="46" rx="8" fill="#33406e"/><text x="126.0" y="72.0" text-anchor="middle" fill="#fff">wireless</text><rect x="46" y="122" width="160" height="46" rx="8" fill="#33406e"/><text x="126.0" y="152.0" text-anchor="middle" fill="#fff">headphones</text><rect x="46" y="202" width="160" height="46" rx="8" fill="#33406e"/><text x="126.0" y="232.0" text-anchor="middle" fill="#fff">black</text><path d="M352 145l34-46h128a8 8 0 0 1 8 8v76a8 8 0 0 1-8 8H386Z" fill="#ffd43b"/><circle cx="387" cy="145" r="8" fill="#141c33"/><text x="456" y="157" text-anchor="middle" fill="#1b2232" class="big">$ ?</text></svg></a>
+          <a class="tile" href="notes/deep-neural-network/" tabindex="-1" aria-hidden="true"><img src="assets/home/price.webp" width="1330" height="997" loading="lazy" alt=""></a>
           <h3><a href="notes/deep-neural-network/">How a neural network guesses a price</a></h3>
           <p>Type any product and watch its words turn into a price guess.</p>
         </article>
         <article class="explainer">
-          <a class="explainer__img" href="notes/llama-in-pictures/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 560 290" aria-hidden="true"><rect width="560" height="290" fill="#141c33"/><rect x="46" y="60" width="96" height="46" rx="8" fill="#33406e"/><text x="94.0" y="90.0" text-anchor="middle" fill="#fff">Black</text><rect x="152" y="60" width="96" height="46" rx="8" fill="#33406e"/><text x="200.0" y="90.0" text-anchor="middle" fill="#fff">phone</text><rect x="258" y="60" width="84" height="46" rx="8" fill="#33406e"/><text x="300.0" y="90.0" text-anchor="middle" fill="#fff">case</text><rect x="352" y="60" width="162" height="46" rx="8" fill="#33406e"/><text x="433.0" y="90.0" text-anchor="middle" fill="#fff">goes under</text><path d="M280 122v36m-12-12 12 13 12-13" fill="none" stroke="#6f80b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="190" y="176" width="180" height="54" rx="8" fill="#ffd43b"/><text x="280.0" y="210.0" text-anchor="middle" fill="#1b2232">Electronics</text></svg></a>
+          <a class="tile" href="notes/llama-in-pictures/" tabindex="-1" aria-hidden="true"><img src="assets/home/word.webp" width="1330" height="997" loading="lazy" alt=""></a>
           <h3><a href="notes/llama-in-pictures/">How a language model picks its next word</a></h3>
           <p>Follow one product title through Llama, step by step.</p>
         </article>
@@ -140,9 +101,9 @@
     </section>
   </main>
 
-  <footer class="night end">
+  <footer class="end">
     <div class="wrap">
-      <h2>Let's talk</h2>
+      <h2 class="poster">Let's talk</h2>
       <p>I work with Kotlin, Jetpack Compose, Python, PyTorch, Hugging Face and the OpenAI API.</p>
       <p class="end__links"><a class="button" href="https://www.linkedin.com/in/raghvendra-rao-koduri-6b339595/">Message me on LinkedIn</a><a href="https://github.com/raghu619">See my code on GitHub</a></p>
     </div>

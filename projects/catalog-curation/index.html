@@ -12,16 +12,17 @@
   <meta property="og:image" content="https://raghvendra-rao-koduri.vercel.app/assets/catalog-curation/og-catalog-curation.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Can AI put shop products on the right shelf? A drawing of a carton of buttermilk on a shelf of drinks.">
+  <meta property="og:image:alt" content="Can AI put shop products on the right shelf? A shelf unit with a product in each box.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#141c33">
+  <meta name="theme-color" content="#a78bff">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../styles.css">
 </head>
 <body>
   <a class="skip-link" href="#part-1">Skip to the story</a>
-  <div class="night">
+  <div class="top">
+    <div class="top__img"><picture><source media="(max-width: 860px)" srcset="../../assets/home/sort-tall.webp"><img src="../../assets/home/sort.webp" width="1980" height="945" alt="A white shelf unit with a paint tin, a carton of mango buttermilk, cans, a ball, bricks and a bottle, each in its own box."></picture></div>
     <div class="wrap">
       <header class="site-header">
         <a class="site-name" href="../../">Raghvendra Rao Koduri</a>
@@ -31,21 +32,20 @@
           <a href="https://www.linkedin.com/in/raghvendra-rao-koduri-6b339595/">LinkedIn</a>
         </nav>
       </header>
-      <div class="top">
-        <div class="top__say">
-          <h1>Can AI put shop products on the right shelf?</h1>
-          <p>I tried it with 25,022 real products and 141 shelves. Here's the story in five steps. If you're an engineer, open the technical details in each one.</p>
-        </div>
-        <div class="panel">
-          <p class="bars-title">Products on the right shelf, out of 100</p>
-          <ul class="bars"><li class="bar "><span>My first neural network</span><span class="bar__track"><span class="bar__fill" style="width:26.00%"></span></span><span class="bar__value">26</span></li><li class="bar "><span>A simple model</span><span class="bar__track"><span class="bar__fill" style="width:39.00%"></span></span><span class="bar__value">39</span></li><li class="bar "><span>The same model, with cleaner labels</span><span class="bar__track"><span class="bar__fill" style="width:50.00%"></span></span><span class="bar__value">50</span></li><li class="bar good"><span>My improved neural network</span><span class="bar__track"><span class="bar__fill" style="width:54.00%"></span></span><span class="bar__value">54</span></li><li class="bar next"><span>Llama, trained on this shop</span><span class="bar__track"></span><span class="bar__value">test is next</span></li></ul>
-        </div>
-      </div>
+      <h1 class="poster">Can AI put shop products on the right shelf?</h1>
+      <p>I tried it with 25,022 real products and 141 shelves. Here's the story in five steps.</p>
     </div>
   </div>
 
   <main class="wrap">
     <div class="story">
+      <section class="step answer" aria-labelledby="answer-title">
+        <h2 id="answer-title">The short answer: about half the time, so far</h2>
+        <div class="box"><p class="bars-title">Products on the right shelf, out of 100</p>
+          <ul class="bars"><li class="bar "><span>My first neural network</span><span class="bar__track"><span class="bar__fill" style="width:26.00%"></span></span><span class="bar__value">26</span></li><li class="bar "><span>A simple model</span><span class="bar__track"><span class="bar__fill" style="width:39.00%"></span></span><span class="bar__value">39</span></li><li class="bar "><span>The same model, with cleaner labels</span><span class="bar__track"><span class="bar__fill" style="width:50.00%"></span></span><span class="bar__value">50</span></li><li class="bar good"><span>My improved neural network</span><span class="bar__track"><span class="bar__fill" style="width:54.00%"></span></span><span class="bar__value">54</span></li><li class="bar next"><span>Llama, trained on this shop</span><span class="bar__track"></span><span class="bar__value">test is next</span></li></ul>
+        </div>
+        <p class="box__note">If you're an engineer, open the technical details in each step.</p>
+      </section>
       <section class="step" id="part-1" aria-labelledby="part-1-title">
         <h2 id="part-1-title"><span class="step__num" aria-hidden="true">1</span>Clean the data</h2>
         <p>I started with 48,289 public shop listings. Some still had contact details in them, and one field gave the right answer away. I took all of that out and kept 25,022 products on 141 shelves.</p>
@@ -192,9 +192,10 @@
     </div>
   </main>
 
-  <footer class="night end">
+  <footer class="end">
     <div class="wrap">
-      <h2>Questions, or a better way to do this?</h2>
+      <h2 class="poster">Questions?</h2>
+      <p>If you know a better way to do this, I'd love to hear it.</p>
       <p class="end__links"><a class="button" href="https://www.linkedin.com/in/raghvendra-rao-koduri-6b339595/">Message me on LinkedIn</a><a href="../../#projects">See my other projects</a></p>
     </div>
   </footer>

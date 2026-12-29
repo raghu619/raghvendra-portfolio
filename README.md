@@ -8,7 +8,8 @@ The home page and the case study are written for someone with no AI background: 
 
 ## Structure
 
-- `index.html`: home page; `demo.js` moves the carton between the two shelves
+- `index.html`: home page; `demo.js` wipes between the two shelves, my model's mistake and the fix
+- `assets/home/`: the 3D images; `art/` has the Blender scripts that make them
 - `projects/<name>/index.html`: one case study per project (served at `/projects/<name>/`)
 - `notes/<name>/index.html`: standalone interactive explainers (served at `/notes/<name>/`), each with its own inline styles and script
 - `styles.css`: styles for the home page, the case study and the not-found page. Charts are plain HTML bars (`.bars`)
