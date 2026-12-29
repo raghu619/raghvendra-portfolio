@@ -2,19 +2,18 @@
 
 Personal portfolio of Raghvendra Rao Koduri: case studies of AI engineering projects built on real data.
 
-Plain HTML and CSS with two small scripts, no build step. Hosted on Vercel's free Hobby plan; every push to `main` redeploys.
+Plain HTML and CSS with one small script, no build step. Hosted on Vercel's free Hobby plan; every push to `main` redeploys.
+
+The home page and the case study are written for someone with no AI background: a plain question, a short answer, one picture. Anything technical goes inside a "Technical details" fold.
 
 ## Structure
 
-- `index.html`: home page
+- `index.html`: home page; `demo.js` moves the carton between the two shelves
 - `projects/<name>/index.html`: one case study per project (served at `/projects/<name>/`)
 - `notes/<name>/index.html`: standalone interactive explainers (served at `/notes/<name>/`), each with its own inline styles and script
-- `styles.css`: styles for the home page, the case study and the not-found page
-- `wall.js` and `wall.json`: the shelf wall on the home page. `wall.json` holds the 141 shelves in 21 aisles, the 2,497 test products' titles, the shelf each one belongs on, and what the part 3 logistic regression answered from the raw listings (986 right) and from the rewritten ones (1,243 right). To add a model, add its answers as another list and a button with that name in `data-wall-state`
-- `shelve.js`: the interactive listings on the catalogue case study
-- `assets/<project>/`: images for each project or note. The case study's charts are HTML and inline SVG, so they use the site's fonts and stay readable on a phone
-- `og-home.png`, `assets/<project>/og-<project>.png`: 1200x630 link-preview cards, used when a page is shared on LinkedIn
-- `fonts/`: self-hosted Archivo and Source Serif 4, plus STIX Two Text, IBM Plex Sans and JetBrains Mono for the notes (all SIL Open Font License, see the licence files)
+- `styles.css`: styles for the home page, the case study and the not-found page. Charts are plain HTML bars (`.bars`)
+- `og-home.png`, `assets/<name>/og-<name>.png`: 1200x630 link-preview cards, used when a page is shared on LinkedIn
+- `fonts/`: self-hosted Archivo, plus Source Serif 4, STIX Two Text, IBM Plex Sans and JetBrains Mono for the notes (all SIL Open Font License, see the licence files)
 
 ## Preview locally
 
@@ -32,5 +31,5 @@ The social preview tags (`og:url`, `og:image`) in both HTML pages point at `http
 ## Add a project
 
 1. Copy `projects/catalog-curation/` to `projects/<new-name>/` and replace the content.
-2. Put its charts in `assets/<new-name>/`.
-3. Add a work item to `index.html`.
+2. Put its link-preview card in `assets/<new-name>/`.
+3. Add a project to `index.html`: a question, a short answer, and a before and after.

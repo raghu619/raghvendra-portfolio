@@ -3,298 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catalogue curation | Raghvendra Rao Koduri</title>
-  <meta name="description" content="Can a model file a messy product listing on the right shelf? Five parts on 25,022 real Shopify products: data curation, an LLM rewrite, classic baselines, neural networks, LLMs with no training, and fine-tuning a small LLM (in progress).">
+  <title>Can AI put shop products on the right shelf? | Raghvendra Rao Koduri</title>
+  <meta name="description" content="25,022 real products, 141 shelves and five steps: cleaning the data, rewriting labels with an LLM, simple models, neural networks and fine-tuning Llama.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Catalogue curation: filing real product listings into 141 categories">
-  <meta property="og:description" content="From data cleaning to neural networks and LLMs, measured on 25,022 real Shopify products.">
+  <meta property="og:title" content="Can AI put shop products on the right shelf?">
+  <meta property="og:description" content="25,022 real products, 141 shelves, five steps. What worked, what did not, and why.">
   <meta property="og:url" content="https://raghvendra-rao-koduri.vercel.app/projects/catalog-curation/">
   <meta property="og:image" content="https://raghvendra-rao-koduri.vercel.app/assets/catalog-curation/og-catalog-curation.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Catalogue curation: can a model put a messy product listing on the right shelf? Parts 1 to 4 done, fine-tuning in progress.">
+  <meta property="og:image:alt" content="Can AI put shop products on the right shelf? A drawing of a carton of buttermilk on a shelf of drinks.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#141c33">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../styles.css">
 </head>
-<body class="case">
-  <a class="skip-link" href="#question">Skip to the case study</a>
-  <div class="night case__top">
+<body>
+  <a class="skip-link" href="#part-1">Skip to the story</a>
+  <div class="night">
     <div class="wrap">
       <header class="site-header">
         <a class="site-name" href="../../">Raghvendra Rao Koduri</a>
         <nav class="site-nav" aria-label="Site">
-          <a href="../../#work" aria-current="page">Work</a>
-          <a href="../../#notes">Notes</a>
-          <a href="https://github.com/raghu619">GitHub</a>
+          <a href="../../#projects">Projects</a>
+          <a href="../../#explainers">Explainers</a>
           <a href="https://www.linkedin.com/in/raghvendra-rao-koduri-6b339595/">LinkedIn</a>
         </nav>
       </header>
-      <div class="case__intro">
-        <h1>Catalogue curation</h1>
-        <div>
-          <p class="dek">Can a model read a messy product listing and put it on the right shelf? Five experiments on 25,022 real Shopify products and 141 categories.</p>
-          <p class="case__links"><a href="https://github.com/raghu619/catalog-curation">Code and notebooks on GitHub</a><a href="https://huggingface.co/datasets/raghu619/shopify_category_lite">Dataset on Hugging Face</a></p>
+      <div class="top">
+        <div class="top__say">
+          <h1>Can AI put shop products on the right shelf?</h1>
+          <p>I tried it with 25,022 real products and 141 shelves. Here's the story in five steps. If you're an engineer, open the technical details in each one.</p>
+        </div>
+        <div class="panel">
+          <p class="bars-title">Products on the right shelf, out of 100</p>
+          <ul class="bars"><li class="bar "><span>My first neural network</span><span class="bar__track"><span class="bar__fill" style="width:26.00%"></span></span><span class="bar__value">26</span></li><li class="bar "><span>A simple model</span><span class="bar__track"><span class="bar__fill" style="width:39.00%"></span></span><span class="bar__value">39</span></li><li class="bar "><span>The same model, with cleaner labels</span><span class="bar__track"><span class="bar__fill" style="width:50.00%"></span></span><span class="bar__value">50</span></li><li class="bar good"><span>My improved neural network</span><span class="bar__track"><span class="bar__fill" style="width:54.00%"></span></span><span class="bar__value">54</span></li><li class="bar next"><span>Llama, trained on this shop</span><span class="bar__track"></span><span class="bar__value">test is next</span></li></ul>
         </div>
       </div>
-      <section class="shelve" aria-labelledby="shelve-title">
-        <div class="shelve__head">
-          <h2 id="shelve-title">Where would you shelve these?</h2>
-          <p>Three real listings. Pick one to see its category and how my models filed it.</p>
-        </div>
-        <div class="shelve__grid">
-          <div class="tags" role="tablist" aria-label="Product listings" data-shelve-tabs>
-            <button class="tag" role="tab" id="tab-buttermilk" aria-controls="panel-buttermilk" aria-selected="true">
-              <span class="tag__edge" aria-hidden="true"></span>
-              <span class="tag__title">Mangobuttermilch mit Passionsfrucht Łowicz 500g</span>
-              <span class="tag__meta">A German listing, as it arrived</span>
-            </button>
-            <button class="tag" role="tab" id="tab-seesaw" aria-controls="panel-seesaw" aria-selected="false">
-              <span class="tag__edge" aria-hidden="true"></span>
-              <span class="tag__title">Better Sporting Dogs Practice See Saw</span>
-              <span class="tag__meta">Agility training equipment</span>
-            </button>
-            <button class="tag" role="tab" id="tab-shoes" aria-controls="panel-shoes" aria-selected="false">
-              <span class="tag__edge" aria-hidden="true"></span>
-              <span class="tag__title">League of Legends K/DA Evelynn Cosplay Shoes, Lilac</span>
-              <span class="tag__meta">Shoes from a game character's outfit</span>
-            </button>
-          </div>
-
-          <div>
-            <div class="answer" role="tabpanel" id="panel-buttermilk" aria-labelledby="tab-buttermilk">
-              <p class="answer__label">This catalogue files it under</p>
-              <p class="shelf-path"><span class="shelf-path__aisle">Food, Beverages &amp; Tobacco</span><span class="shelf-path__shelf">Beverages</span></p>
-              <ul class="verdicts">
-                <li class="verdict verdict--wrong">
-                  <span class="verdict__model">Logistic regression, raw German text</span>
-                  <span class="verdict__answer">Hardware &gt; Building Consumables</span>
-                  <span class="verdict__label">Wrong aisle</span>
-                </li>
-                <li class="verdict verdict--right">
-                  <span class="verdict__model">Same model, after the LLM rewrite</span>
-                  <span class="verdict__answer">Food, Beverages &amp; Tobacco &gt; Beverages</span>
-                  <span class="verdict__label">Right<span class="verdict__sure">77% sure</span></span>
-                </li>
-                <li class="verdict verdict--close">
-                  <span class="verdict__model">The course's 8-layer neural network</span>
-                  <span class="verdict__answer">Food, Beverages &amp; Tobacco &gt; Food Items</span>
-                  <span class="verdict__label">Right aisle, wrong shelf<span class="verdict__sure">100% sure</span></span>
-                </li>
-              </ul>
-              <p class="answer__note">Translating the listing into plain English was the whole fix: the same simple model went from Hardware to the right shelf.</p>
-            </div>
-
-            <div class="answer" role="tabpanel" id="panel-seesaw" aria-labelledby="tab-seesaw">
-              <p class="answer__label">This catalogue files it under</p>
-              <p class="shelf-path"><span class="shelf-path__aisle">Animals &amp; Pet Supplies</span><span class="shelf-path__shelf">Pet Supplies</span></p>
-              <ul class="verdicts">
-                <li class="verdict verdict--right">
-                  <span class="verdict__model">Logistic regression</span>
-                  <span class="verdict__answer">Animals &amp; Pet Supplies &gt; Pet Supplies</span>
-                  <span class="verdict__label">Right<span class="verdict__sure">99% sure</span></span>
-                </li>
-                <li class="verdict verdict--wrong">
-                  <span class="verdict__model">The course's 8-layer neural network</span>
-                  <span class="verdict__answer">Sporting Goods &gt; Fitness &amp; General Exercise Equipment</span>
-                  <span class="verdict__label">Wrong aisle<span class="verdict__sure">100% sure; it gave the right answer a 3-in-10-trillion chance</span></span>
-                </li>
-              </ul>
-              <p class="answer__note">In a simple model, the word "dogs" just adds its vote. The deep network had memorised word combinations instead, and was certain about the wrong one.</p>
-            </div>
-
-            <div class="answer" role="tabpanel" id="panel-shoes" aria-labelledby="tab-shoes">
-              <p class="answer__label">This catalogue files it under</p>
-              <p class="shelf-path"><span class="shelf-path__aisle">Apparel &amp; Accessories</span><span class="shelf-path__shelf">Costumes &amp; Accessories</span></p>
-              <ul class="verdicts">
-                <li class="verdict verdict--close">
-                  <span class="verdict__model">gpt-4.1-nano, no training</span>
-                  <span class="verdict__answer">Apparel &amp; Accessories &gt; Shoes</span>
-                  <span class="verdict__label">Right aisle, wrong shelf</span>
-                </li>
-              </ul>
-              <p class="answer__note">The words say shoes; this store says costume. That's a convention, not knowledge, and a model can only learn it from examples. Teaching it is what fine-tuning is for.</p>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   </div>
 
-  <main id="main" class="wrap">
-    <section class="section split" id="question" aria-labelledby="question-title">
-      <h2 id="question-title">The question</h2>
-      <div class="prose">
-        <p>In an earlier project, <a href="https://github.com/raghu619/stylesense-rag">StyleSense</a>, I built a shopping assistant that filters products by budget, category and gender before it searches. It worked because the catalogue was synthetic and every product carried a clean category. Real catalogues don't.</p>
-        <p>So this project asks where category data comes from, and whether a model can fill it in: read a product's title and description, and pick its category from 141, such as Home &amp; Garden &gt; Decor.</p>
-        <p><strong>How it's measured:</strong> every trained model is scored once on 2,497 products it never saw during training, by the share it puts in exactly the right category. A random guess gets 0.8%.</p>
-      </div>
-    </section>
+  <main class="wrap">
+    <div class="story">
+      <section class="step" id="part-1" aria-labelledby="part-1-title">
+        <h2 id="part-1-title"><span class="step__num" aria-hidden="true">1</span>Clean the data</h2>
+        <p>I started with 48,289 public shop listings. Some still had contact details in them, and one field gave the right answer away. I took all of that out and kept 25,022 products on 141 shelves.</p>
+        <p class="learned">What I learned: read what a cleaning rule removes before you trust it.</p>
+        <details>
+          <summary>Technical details</summary>
+          <div class="more-info"><ul>
+            <li><strong>The answer was in the input.</strong> A field listing candidate categories contained the correct one for every product. Training on it would have measured lookup, not reading.</li>
+            <li><strong>My first cleaning rule was wrong.</strong> A phone-number pattern matched 1,813 products, mostly clothing sizes and model years. A stricter rule found the 74 real numbers.</li>
+            <li><strong>Contact details.</strong> 283 listings had email addresses and 300 had URLs. I removed them all before publishing.</li>
+            <li><strong>Uneven categories.</strong> Some had 3 products, others thousands. I kept the 141 with at least 20 and capped each at 500.</li>
+            <li><strong>The split.</strong> 20,027 products for training, 2,498 for validation and 2,497 for the test.</li>
+          </ul></div>
+        </details>
+      </section>
+      <section class="step" id="part-2" aria-labelledby="part-2-title">
+        <h2 id="part-2-title"><span class="step__num" aria-hidden="true">2</span>Make every label easy to read</h2>
+        <p>The labels came in seven languages, from a single word to a whole page. So I asked an AI to rewrite each one as four short lines in plain English.</p>
+        <div class="labels">
+          <div class="label label--raw"><h3>A label as it arrived</h3><p lang="de">Mangobuttermilch mit Passionsfrucht Łowicz 500g. Produktparameter Typ Buttermilch Typ Aromatisiert, trinkbar, natürlich Mangogeschmack Zutaten Buttermilch, Milch, Mangofüllung mit Passionsfrucht (Zucker, Mango 2,0 %, ...</p></div>
+          <div class="label label--new"><h3>After the rewrite</h3><p><strong>Title:</strong> Mango Buttermilk with Passion Fruit</p><p><strong>Brand:</strong> Łowicz</p><p><strong>Description:</strong> A flavored, drinkable buttermilk with mango and passion fruit.</p><p><strong>Details:</strong> Contains 500 g, made in Poland, with live bacterial cultures, and a low sugar content.</p></div>
+        </div>
+        <p class="learned">What I learned: asking an AI to follow a rule isn't enough. Check its work with code.</p>
+        <details>
+          <summary>Technical details</summary>
+          <div class="more-info"><p>gpt-4.1-nano rewrote all 25,022 products through OpenAI's Batch API. The final run cost $0.77, and the rewrites are 55% shorter than the originals.</p>
+          <ul>
+            <li><strong>The first prompt invented facts.</strong> "12,5 cm" became "12 sheets". The second prompt fixed it, backed by a check in code that flags any number not in the original listing.</li>
+            <li><strong>The third prompt looked better and wasn't.</strong> I compared both on every product and kept the second.</li>
+          </ul>
+          <h4>Descriptions left as "Unknown"</h4><ul class="bars small"><li class="bar good"><span>Prompt 2</span><span class="bar__track"><span class="bar__fill" style="width:55.86%"></span></span><span class="bar__value">391</span></li><li class="bar "><span>Prompt 3</span><span class="bar__track"><span class="bar__fill" style="width:89.29%"></span></span><span class="bar__value">625</span></li></ul>
+          <h4>Rewrites flagged for an invented number</h4><ul class="bars small"><li class="bar good"><span>Prompt 2</span><span class="bar__track"><span class="bar__fill" style="width:51.14%"></span></span><span class="bar__value">358</span></li><li class="bar "><span>Prompt 3</span><span class="bar__track"><span class="bar__fill" style="width:62.00%"></span></span><span class="bar__value">434</span></li></ul></div>
+        </details>
+      </section>
+      <section class="step" id="part-3" aria-labelledby="part-3-title">
+        <h2 id="part-3-title"><span class="step__num" aria-hidden="true">3</span>Try a simple model first</h2>
+        <p>Next I used a simple model that just counts words. I gave it the original labels, then the rewritten ones. Nothing else changed.</p>
+        <div class="box"><p class="bars-title">Products on the right shelf, out of 100</p><ul class="bars"><li class="bar "><span>Original labels</span><span class="bar__track"><span class="bar__fill" style="width:39.00%"></span></span><span class="bar__value">39</span></li><li class="bar good"><span>Rewritten labels</span><span class="bar__track"><span class="bar__fill" style="width:50.00%"></span></span><span class="bar__value">50</span></li></ul></div>
+        <p class="learned">What I learned: cleaner text helped more than a cleverer model.</p>
+        <details>
+          <summary>Technical details</summary>
+          <div class="more-info"><p>Every model reads a 2,000-word bag of words and is scored once on 2,497 test products. Changing the text was worth 8.5 to 10.5 points. Changing the model was worth at most 4. On listings in other languages, accuracy rose from 15% to 48%.</p>
+          <h4>Logistic regression</h4><ul class="bars small"><li class="bar "><span>Original</span><span class="bar__track"><span class="bar__fill" style="width:39.50%"></span></span><span class="bar__value">39.5%</span></li><li class="bar good"><span>Rewritten</span><span class="bar__track"><span class="bar__fill" style="width:49.80%"></span></span><span class="bar__value">49.8%</span></li></ul>
+          <h4>XGBoost</h4><ul class="bars small"><li class="bar "><span>Original</span><span class="bar__track"><span class="bar__fill" style="width:39.80%"></span></span><span class="bar__value">39.8%</span></li><li class="bar good"><span>Rewritten</span><span class="bar__track"><span class="bar__fill" style="width:48.40%"></span></span><span class="bar__value">48.4%</span></li></ul>
+          <h4>Random forest</h4><ul class="bars small"><li class="bar "><span>Original</span><span class="bar__track"><span class="bar__fill" style="width:35.80%"></span></span><span class="bar__value">35.8%</span></li><li class="bar good"><span>Rewritten</span><span class="bar__track"><span class="bar__fill" style="width:46.30%"></span></span><span class="bar__value">46.3%</span></li></ul></div>
+        </details>
+      </section>
+      <section class="step" id="part-4" aria-labelledby="part-4-title">
+        <h2 id="part-4-title"><span class="step__num" aria-hidden="true">4</span>Build a neural network, and fix it</h2>
+        <p>My first neural network did badly: about 1 in 4 right. I looked inside and found that it was memorising the products instead of learning from them. After my fixes it became the best model I've trained so far.</p>
+        <div class="box"><p class="bars-title">Products on the right shelf, out of 100</p><ul class="bars"><li class="bar "><span>My first neural network</span><span class="bar__track"><span class="bar__fill" style="width:26.00%"></span></span><span class="bar__value">26</span></li><li class="bar "><span>The simple model from step 3</span><span class="bar__track"><span class="bar__fill" style="width:50.00%"></span></span><span class="bar__value">50</span></li><li class="bar good"><span>My improved neural network</span><span class="bar__track"><span class="bar__fill" style="width:54.00%"></span></span><span class="bar__value">54</span></li></ul></div>
+        <p class="say">I also tried big ready-made AI models that had never seen this shop. The best, Gemini, got 73 right in a small check of 100 products.</p>
+        <p class="learned">What I learned: with little data, simple models do well. With no data at all, big ready-made models win.</p>
+        <details>
+          <summary>Technical details</summary>
+          <div class="more-info"><p>The first network is the 8-layer design from the course I'm following, built in PyTorch. It scored 25.5%. The notebook measured three problems:</p>
+          <ul>
+            <li><strong>The learning signal faded.</strong> At the first layer, the one that reads the words, it was 343 times weaker than at the last.</li>
+            <li><strong>It memorised.</strong> 96% right on products it had seen, 25% on new ones.</li>
+            <li><strong>It was confidently wrong.</strong> When it said it was 90% sure, it was right 38% of the time. Logistic regression, 88%.</li>
+          </ul>
+          <p>Skip connections and LayerNorm, the building blocks inside every transformer, brought 8 layers back to 49.9%. A single wide layer with dropout reached 53.5%.</p>
+          <h4>Learning signal at each layer, as a share of layer 8</h4><ul class="bars small"><li class="bar "><span>Layer 1, reads the words</span><span class="bar__track"><span class="bar__fill" style="width:0.31%"></span></span><span class="bar__value">0.3%</span></li><li class="bar "><span>Layer 2</span><span class="bar__track"><span class="bar__fill" style="width:0.88%"></span></span><span class="bar__value">1%</span></li><li class="bar "><span>Layer 3</span><span class="bar__track"><span class="bar__fill" style="width:1.15%"></span></span><span class="bar__value">1%</span></li><li class="bar "><span>Layer 4</span><span class="bar__track"><span class="bar__fill" style="width:2.92%"></span></span><span class="bar__value">3%</span></li><li class="bar "><span>Layer 5</span><span class="bar__track"><span class="bar__fill" style="width:8.08%"></span></span><span class="bar__value">8%</span></li><li class="bar "><span>Layer 6</span><span class="bar__track"><span class="bar__fill" style="width:22.84%"></span></span><span class="bar__value">23%</span></li><li class="bar "><span>Layer 7</span><span class="bar__track"><span class="bar__fill" style="width:34.51%"></span></span><span class="bar__value">35%</span></li><li class="bar good"><span>Layer 8</span><span class="bar__track"><span class="bar__fill" style="width:100.00%"></span></span><span class="bar__value">100%</span></li></ul>
+          <h4>Ready-made LLMs, checked on 100 products</h4><ul class="bars small"><li class="bar good"><span>Gemini 2.5 Flash</span><span class="bar__track"><span class="bar__fill" style="width:73.00%"></span></span><span class="bar__value">73%</span></li><li class="bar "><span>GPT-5 mini</span><span class="bar__track"><span class="bar__fill" style="width:68.00%"></span></span><span class="bar__value">68%</span></li><li class="bar "><span>Claude Sonnet 4.5, under review</span><span class="bar__track"><span class="bar__fill" style="width:45.00%"></span></span><span class="bar__value">45%</span></li><li class="bar "><span>gpt-4.1-nano</span><span class="bar__track"><span class="bar__fill" style="width:38.00%"></span></span><span class="bar__value">38%</span></li></ul>
+          <p>Each LLM got the 141 category names and a strict format that only accepts one of them. A 100-product check carries about ±10 points of noise. About half of Gemini's misses, 13 of 27, were in the right aisle but on the wrong shelf. Claude Sonnet 4.5's low score points at the strict format rather than the model, so it's under review.</p></div>
+        </details>
+      </section>
+      <section class="step" id="part-5" aria-labelledby="part-5-title">
+        <h2 id="part-5-title"><span class="step__num" aria-hidden="true">5</span>Teach a language model this shop</h2>
+        <p>Big AI models know a lot about the world, but nothing about this shop. So I took a smaller one, Llama, and trained it on 20,027 of these products. Training is finished. Its final test, on products it has never seen, is next.</p>
+        <h3 id="falling-loss">A surprise along the way</h3>
+        <p class="say">While a model trains, you watch its error. Lower is better. I ran a tiny training twice, on just 20 products, and changed one setting. The error went down both times. But one model learned all 20 products, and the other learned none.</p>
+        <div class="box"><p class="bars-title">Training error, going down in both runs</p><div class="plot" role="img" aria-label="Line chart of training loss over 25 passes on the same 20 products. With learning rate 0.0002 the loss drops from 2.17 to almost zero and the model gets 20 of 20 right. With learning rate 0.000002 it falls on every pass, from 2.80 to 1.70, and the model gets 0 of 20 right."><svg class="plot__wide" viewBox="0 0 720 360" aria-hidden="true"><line x1="28" x2="574" y1="308.0" y2="308.0" class="ax0"/><text x="18" y="313.0" text-anchor="end">0</text><line x1="28" x2="574" y1="209.3" y2="209.3" class="gr"/><text x="18" y="214.3" text-anchor="end">1</text><line x1="28" x2="574" y1="110.7" y2="110.7" class="gr"/><text x="18" y="115.7" text-anchor="end">2</text><line x1="28" x2="574" y1="12.0" y2="12.0" class="gr"/><text x="18" y="17.0" text-anchor="end">3</text><text x="28.0" y="332" text-anchor="middle">1</text><text x="119.0" y="332" text-anchor="middle">5</text><text x="232.8" y="332" text-anchor="middle">10</text><text x="346.5" y="332" text-anchor="middle">15</text><text x="460.2" y="332" text-anchor="middle">20</text><text x="574.0" y="332" text-anchor="middle">25</text><path d="M28.0,32.2 L50.8,34.5 L73.5,40.4 L96.2,47.2 L119.0,49.6 L141.8,54.9 L164.5,60.0 L187.2,62.7 L210.0,69.3 L232.8,71.1 L255.5,75.6 L278.2,81.2 L301.0,87.7 L323.8,90.3 L346.5,94.8 L369.2,96.2 L392.0,103.4 L414.8,108.4 L437.5,112.5 L460.2,115.9 L483.0,119.3 L505.8,124.0 L528.5,126.9 L551.2,134.2 L574.0,140.0" fill="none" stroke="#b3372c" stroke-width="3" stroke-linejoin="round"/><circle cx="28.0" cy="32.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="50.8" cy="34.5" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="73.5" cy="40.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="96.2" cy="47.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="119.0" cy="49.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="141.8" cy="54.9" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="164.5" cy="60.0" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="187.2" cy="62.7" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="210.0" cy="69.3" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="232.8" cy="71.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="255.5" cy="75.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="278.2" cy="81.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="301.0" cy="87.7" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="323.8" cy="90.3" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="346.5" cy="94.8" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="369.2" cy="96.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="392.0" cy="103.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="414.8" cy="108.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="437.5" cy="112.5" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="460.2" cy="115.9" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="483.0" cy="119.3" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="505.8" cy="124.0" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="528.5" cy="126.9" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="551.2" cy="134.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="574.0" cy="140.0" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><path d="M28.0,93.6 L50.8,195.8 L73.5,258.7 L96.2,286.5 L119.0,293.8 L141.8,295.9 L164.5,303.6 L187.2,306.9 L210.0,304.8 L232.8,307.8 L255.5,307.9 L278.2,307.9 L301.0,307.9 L323.8,308.0 L346.5,308.0 L369.2,308.0 L392.0,308.0 L414.8,308.0 L437.5,308.0 L460.2,308.0 L483.0,308.0 L505.8,308.0 L528.5,308.0 L551.2,308.0 L574.0,308.0" fill="none" stroke="#1e4fb4" stroke-width="3" stroke-linejoin="round"/><circle cx="28.0" cy="93.6" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="50.8" cy="195.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="73.5" cy="258.7" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="96.2" cy="286.5" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="119.0" cy="293.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="141.8" cy="295.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="164.5" cy="303.6" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="187.2" cy="306.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="210.0" cy="304.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="232.8" cy="307.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="255.5" cy="307.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="278.2" cy="307.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="301.0" cy="307.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="323.8" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="346.5" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="369.2" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="392.0" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="414.8" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="437.5" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="460.2" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="483.0" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="505.8" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="528.5" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="551.2" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="574.0" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><text x="588" y="139" class="b">0 of 20 right</text><text x="588" y="159">rate 0.000002</text><text x="588" y="290" class="b">20 of 20 right</text><text x="588" y="310">rate 0.0002</text><text x="301" y="356" text-anchor="middle">Passes over the 20 products</text></svg><svg class="plot__tall" viewBox="0 0 340 330" aria-hidden="true"><line x1="24" x2="330" y1="278.0" y2="278.0" class="ax0"/><text x="14" y="283.0" text-anchor="end">0</text><line x1="24" x2="330" y1="189.3" y2="189.3" class="gr"/><text x="14" y="194.3" text-anchor="end">1</text><line x1="24" x2="330" y1="100.7" y2="100.7" class="gr"/><text x="14" y="105.7" text-anchor="end">2</text><line x1="24" x2="330" y1="12.0" y2="12.0" class="gr"/><text x="14" y="17.0" text-anchor="end">3</text><text x="24.0" y="302" text-anchor="middle">1</text><text x="75.0" y="302" text-anchor="middle">5</text><text x="138.8" y="302" text-anchor="middle">10</text><text x="202.5" y="302" text-anchor="middle">15</text><text x="266.2" y="302" text-anchor="middle">20</text><text x="330.0" y="302" text-anchor="middle">25</text><path d="M24.0,30.1 L36.8,32.2 L49.5,37.5 L62.2,43.6 L75.0,45.8 L87.8,50.6 L100.5,55.1 L113.2,57.6 L126.0,63.5 L138.8,65.2 L151.5,69.1 L164.2,74.2 L177.0,80.1 L189.8,82.4 L202.5,86.4 L215.2,87.6 L228.0,94.1 L240.8,98.7 L253.5,102.3 L266.2,105.4 L279.0,108.4 L291.8,112.6 L304.5,115.2 L317.2,121.8 L330.0,127.0" fill="none" stroke="#b3372c" stroke-width="3" stroke-linejoin="round"/><circle cx="24.0" cy="30.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="36.8" cy="32.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="49.5" cy="37.5" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="62.2" cy="43.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="75.0" cy="45.8" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="87.8" cy="50.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="100.5" cy="55.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="113.2" cy="57.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="126.0" cy="63.5" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="138.8" cy="65.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="151.5" cy="69.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="164.2" cy="74.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="177.0" cy="80.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="189.8" cy="82.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="202.5" cy="86.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="215.2" cy="87.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="228.0" cy="94.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="240.8" cy="98.7" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="253.5" cy="102.3" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="266.2" cy="105.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="279.0" cy="108.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="291.8" cy="112.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="304.5" cy="115.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="317.2" cy="121.8" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="330.0" cy="127.0" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><path d="M24.0,85.3 L36.8,177.2 L49.5,233.7 L62.2,258.7 L75.0,265.2 L87.8,267.2 L100.5,274.0 L113.2,277.0 L126.0,275.1 L138.8,277.8 L151.5,277.9 L164.2,277.9 L177.0,277.9 L189.8,278.0 L202.5,278.0 L215.2,278.0 L228.0,278.0 L240.8,278.0 L253.5,278.0 L266.2,278.0 L279.0,278.0 L291.8,278.0 L304.5,278.0 L317.2,278.0 L330.0,278.0" fill="none" stroke="#1e4fb4" stroke-width="3" stroke-linejoin="round"/><circle cx="24.0" cy="85.3" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="36.8" cy="177.2" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="49.5" cy="233.7" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="62.2" cy="258.7" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="75.0" cy="265.2" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="87.8" cy="267.2" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="100.5" cy="274.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="113.2" cy="277.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="126.0" cy="275.1" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="138.8" cy="277.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="151.5" cy="277.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="164.2" cy="277.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="177.0" cy="277.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="189.8" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="202.5" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="215.2" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="228.0" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="240.8" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="253.5" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="266.2" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="279.0" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="291.8" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="304.5" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="317.2" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="330.0" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><text x="330" y="46" text-anchor="end" class="b">0 of 20 right</text><text x="330" y="65" text-anchor="end">rate 0.000002</text><text x="330" y="232" text-anchor="end" class="b">20 of 20 right</text><text x="330" y="251" text-anchor="end">rate 0.0002</text><text x="177" y="326" text-anchor="middle">Passes over the 20 products</text></svg></div><p class="box__note">Same model, same 20 products. Only the learning rate is different: how big a step the model takes each time it learns.</p></div>
+        <p class="learned">What I learned: a falling error isn't proof. Check the real answers.</p>
+        <details>
+          <summary>Technical details</summary>
+          <div class="more-info"><p>The model is Llama 3.2 3B, fine-tuned with QLoRA on a free Colab T4 GPU. I had planned to use gpt-4.1-nano, but OpenAI has since retired it.</p>
+          <ul>
+            <li><strong>It fits in 2.2 GB.</strong> Each number is stored in 4 bits instead of 16. LoRA freezes all 3.2 billion of them and trains 18 million new ones beside them. I drew where they plug in: <a href="../../notes/llama-in-pictures/">Llama 3.2 in pictures</a>.</li>
+            <li><strong>One lesson per product.</strong> The model reads the question and the listing, and is graded only on the category. For one pair of cosplay shoes that's 79 tokens read and 9 graded. Untrained Llama answered "Shoes". This shop files them under costumes.</li>
+            <li><strong>The starting score is 22.1%</strong> on the 2,497 test products, when it can only answer with one of the 141 names.</li>
+            <li><strong>Why the error fell and the answers stayed wrong.</strong> Loss depends on how much probability the model gives the right answer. That can rise on every pass and still lose to another word. At a learning rate of 0.000002 the steps were too small to get there in 25 passes.</li>
+            <li><strong>The full run</strong> took two passes over 20,027 products, 81 minutes in all. Next, the trained model files the test products once, and so does a much cheaper method, logistic regression on embeddings. Both scores go here, whichever wins.</li>
+          </ul></div>
+        </details>
+      </section>
 
-    <section class="section" id="parts" aria-labelledby="parts-title">
-      <h2 id="parts-title">Five parts, one question</h2>
-      <ol class="aisles"><li><a class="aisle-sign" href="#part-1"><span class="aisle-sign__num">1</span><span class="aisle-sign__label">Clean the data</span></a></li><li><a class="aisle-sign" href="#part-2"><span class="aisle-sign__num">2</span><span class="aisle-sign__label">Rewrite with an LLM</span></a></li><li><a class="aisle-sign" href="#part-3"><span class="aisle-sign__num">3</span><span class="aisle-sign__label">Classic models</span></a></li><li><a class="aisle-sign" href="#part-4"><span class="aisle-sign__num">4</span><span class="aisle-sign__label">Neural networks, untrained LLMs</span></a></li><li><a class="aisle-sign aisle-sign--next" href="#part-5"><span class="aisle-sign__num">5</span><span class="aisle-sign__label">Fine-tune Llama, in progress</span></a></li></ol>
-      
-        <article class="part split" id="part-1" aria-labelledby="part-1-title">
-          <div class="part__sign"><span class="part__num" aria-hidden="true">1</span><h3 id="part-1-title">Clean the data</h3></div>
-          <div class="part__body">
-            <p>I started from Shopify's public product catalogue, 48,289 listings, and turned it into a dataset I could trust before training anything on it.</p>
-            <ul class="findings">
-              <li><strong>The answer was in the input.</strong> A field listing candidate categories contained the correct one for every product. Training on it would have measured lookup, not reading, so I removed it.</li>
-              <li><strong>My first cleaning rule was wrong.</strong> A phone-number pattern matched 1,813 products, mostly clothing sizes and model years. Reading the matches led to a stricter rule that found the 74 real numbers.</li>
-              <li><strong>Contact details in a public dataset.</strong> 283 listings had email addresses and 300 had URLs. I removed them all before publishing.</li>
-              <li><strong>Very uneven categories.</strong> Some had 3 products, others thousands. I kept the 141 with at least 20 and capped each at 500.</li>
-            </ul>
-            <figure class="chart ">
-              <figcaption>From raw listings to a dataset I could trust</figcaption>
-              <ul class="bars ">
-                <li class="bar "><span class="bar__label">Raw listings</span><span class="bar__track"><span class="bar__fill" style="width:100.00%"></span></span><span class="bar__value">48,289</span></li>
-                <li class="bar "><span class="bar__label">Labelled, with duplicates and conflicting labels removed</span><span class="bar__track"><span class="bar__fill" style="width:99.55%"></span></span><span class="bar__value">48,074</span></li>
-                <li class="bar "><span class="bar__label">In a category with at least 20 products</span><span class="bar__track"><span class="bar__fill" style="width:98.47%"></span></span><span class="bar__value">47,550</span></li>
-                <li class="bar is-best"><span class="bar__label">At most 500 products per category</span><span class="bar__track"><span class="bar__fill" style="width:51.82%"></span></span><span class="bar__value">25,022</span></li>
-              </ul>
-            </figure>
-            <p class="lesson">A cleaning rule is a hypothesis until you read what it matched.</p>
-          </div>
-        </article>
-        <article class="part split" id="part-2" aria-labelledby="part-2-title">
-          <div class="part__sign"><span class="part__num" aria-hidden="true">2</span><h3 id="part-2-title">Rewrite every listing with an LLM</h3></div>
-          <div class="part__body">
-            <p>Listings ranged from a single word to pages of marketing copy, in English and six other languages. I had gpt-4.1-nano rewrite every product into the same four short lines in English: title, brand, description and details. The final run cost $0.77.</p>
-            <ul class="findings">
-              <li><strong>The first prompt invented facts.</strong> "12,5 cm" became "12 sheets". The second prompt fixed it, backed by a check in code that flags any number not in the original listing.</li>
-              <li><strong>The third prompt looked better and wasn't.</strong> It fixed one problem, but left more descriptions empty and invented more numbers. I kept the second.</li>
-              <li><strong>Shorter and cleaner.</strong> The rewrites are 55% shorter than the originals.</li>
-            </ul>
-            <figure class="chart ">
-              <figcaption>My third prompt was worse than my second, across all 25,022 products</figcaption>
-              <ul class="duos"><li class="duo"><span class="duo__name">Descriptions left as Unknown</span><ul class="bars bars--small"><li class="bar is-plain"><span class="bar__label">Prompt 2</span><span class="bar__track"><span class="bar__fill" style="width:55.86%"></span></span><span class="bar__value">391</span></li><li class="bar "><span class="bar__label">Prompt 3</span><span class="bar__track"><span class="bar__fill" style="width:89.29%"></span></span><span class="bar__value">625</span></li></ul></li><li class="duo"><span class="duo__name">Rewrites flagged for an invented number</span><ul class="bars bars--small"><li class="bar is-plain"><span class="bar__label">Prompt 2</span><span class="bar__track"><span class="bar__fill" style="width:51.14%"></span></span><span class="bar__value">358</span></li><li class="bar "><span class="bar__label">Prompt 3</span><span class="bar__track"><span class="bar__fill" style="width:62.00%"></span></span><span class="bar__value">434</span></li></ul></li></ul>
-            </figure>
-            <p class="lesson">A rule in a prompt is a request. A rule in code is a guarantee.</p>
-          </div>
-        </article>
-        <article class="part split" id="part-3" aria-labelledby="part-3-title">
-          <div class="part__sign"><span class="part__num" aria-hidden="true">3</span><h3 id="part-3-title">Set the bar with classic models</h3></div>
-          <div class="part__body">
-            <p>Before trying anything expensive, I measured what cheap classic models get from a 2,000-word bag of words. Logistic regression set the bar at 49.8%, in 5 seconds on a laptop.</p>
-            <p>The rewrite from part 2 added 8.5 to 10.5 points to every model. On listings in other languages it lifted accuracy from 15% to 48%.</p>
-            <figure class="chart ">
-              <figcaption>Same models, same settings, different text</figcaption>
-              <ul class="duos"><li class="duo"><span class="duo__name">Logistic regression</span><ul class="bars bars--small"><li class="bar is-plain"><span class="bar__label">Listing as it arrived</span><span class="bar__track"><span class="bar__fill" style="width:65.83%"></span></span><span class="bar__value">39.5%</span></li><li class="bar "><span class="bar__label">LLM rewrite</span><span class="bar__track"><span class="bar__fill" style="width:83.00%"></span></span><span class="bar__value">49.8%</span></li></ul></li><li class="duo"><span class="duo__name">XGBoost</span><ul class="bars bars--small"><li class="bar is-plain"><span class="bar__label">Listing as it arrived</span><span class="bar__track"><span class="bar__fill" style="width:66.33%"></span></span><span class="bar__value">39.8%</span></li><li class="bar "><span class="bar__label">LLM rewrite</span><span class="bar__track"><span class="bar__fill" style="width:80.67%"></span></span><span class="bar__value">48.4%</span></li></ul></li><li class="duo"><span class="duo__name">Random forest</span><ul class="bars bars--small"><li class="bar is-plain"><span class="bar__label">Listing as it arrived</span><span class="bar__track"><span class="bar__fill" style="width:59.67%"></span></span><span class="bar__value">35.8%</span></li><li class="bar "><span class="bar__label">LLM rewrite</span><span class="bar__track"><span class="bar__fill" style="width:77.17%"></span></span><span class="bar__value">46.3%</span></li></ul></li></ul>
-              <p class="chart__note">Share of 2,497 test products put on the right shelf.</p>
-            </figure>
-            <p class="lesson">The input mattered more than the algorithm: about 10 points from changing the text, at most 4 from changing the model.</p>
-          </div>
-        </article>
-        <article class="part split" id="part-4" aria-labelledby="part-4-title">
-          <div class="part__sign"><span class="part__num" aria-hidden="true">4</span><h3 id="part-4-title">Neural networks, and LLMs with no training</h3></div>
-          <div class="part__body">
-            <p>I built a neural network in PyTorch, the 8-layer design from the course I'm following, and trained it one step at a time to see what training really does. It scored 25.5%, half of logistic regression. Removing all 7 hidden layers nearly doubled it. The notebook measured three reasons:</p>
-            <ul class="findings">
-              <li><strong>The learning signal faded.</strong> By the first layer, the one that reads the words, it was 343 times weaker than at the last.</li>
-              <li><strong>It memorised.</strong> 96% right on products it had seen, 25% on new ones.</li>
-              <li><strong>It was confidently wrong.</strong> When it said it was 90% sure, it was right 38% of the time. Logistic regression, 88%.</li>
-            </ul>
-            <p>One fix per problem. Skip connections and LayerNorm, the building blocks inside every transformer, brought 8 layers back to 49.9%. A single wide layer with dropout reached 53.5%, the first trained model to beat the bar.</p>
-            <div class="chart-pair"><figure class="chart ">
-              <figcaption>How strong the learning signal is at each layer</figcaption>
-              <ol class="cols" role="img" aria-label="Column chart of the learning signal in each of the 8 layers. It is strongest at layer 8 and 343 times weaker at layer 1, the layer that reads the words."><li><span class="cols__bar" style="height:0.6%"></span><span class="cols__x">1</span></li><li><span class="cols__bar" style="height:0.9%"></span><span class="cols__x">2</span></li><li><span class="cols__bar" style="height:1.2%"></span><span class="cols__x">3</span></li><li><span class="cols__bar" style="height:2.9%"></span><span class="cols__x">4</span></li><li><span class="cols__bar" style="height:8.1%"></span><span class="cols__x">5</span></li><li><span class="cols__bar" style="height:22.8%"></span><span class="cols__x">6</span></li><li><span class="cols__bar" style="height:34.5%"></span><span class="cols__x">7</span></li><li><span class="cols__bar" style="height:100.0%"></span><span class="cols__x">8</span></li></ol>
-              <p class="chart__note">Layer 1 reads the words. The signal starts at layer 8 and is 343 times weaker by the time it gets there.</p>
-            </figure><figure class="chart ">
-              <figcaption>Right shelf, on the test products</figcaption>
-              <ul class="bars bars--small">
-                <li class="bar "><span class="bar__label">The course's 8 layers</span><span class="bar__track"><span class="bar__fill" style="width:25.50%"></span></span><span class="bar__value">25.5%</span></li>
-                <li class="bar "><span class="bar__label">No hidden layers</span><span class="bar__track"><span class="bar__fill" style="width:49.00%"></span></span><span class="bar__value">49.0%</span></li>
-                <li class="bar "><span class="bar__label">Logistic regression</span><span class="bar__track"><span class="bar__fill" style="width:49.80%"></span></span><span class="bar__value">49.8%</span></li>
-                <li class="bar "><span class="bar__label">8 layers, repaired</span><span class="bar__track"><span class="bar__fill" style="width:49.90%"></span></span><span class="bar__value">49.9%</span></li>
-                <li class="bar is-best"><span class="bar__label">One wide layer</span><span class="bar__track"><span class="bar__fill" style="width:53.50%"></span></span><span class="bar__value">53.5%</span></li>
-              </ul>
-            </figure></div>
-            <p>The same design does well in the course because it learns from 800,000 products to predict a single number, a price. Here it had 20,027 products and 141 categories. Neural networks need data.</p>
-            <p>Then I gave the task to LLMs with no training at all: the 141 category names, and a strict format that only accepts one of them. Gemini 2.5 Flash got 73 of 100 and GPT-5 mini 68, ahead of everything I trained. About half of Gemini's misses, 13 of 27, were in the right aisle but on the wrong shelf. Those are this shop's own conventions, and general knowledge doesn't cover them.</p>
-            <figure class="chart ">
-              <figcaption>Where 100 products landed</figcaption>
-              <ul class="legend legend--paper"><li class="s0">Right shelf</li><li class="s1">Right aisle, wrong shelf</li><li class="s2">Wrong aisle</li></ul><ul class="stacks"><li class="stack"><span class="bar__label">Gemini 2.5 Flash</span><span class="stack__row" role="img" aria-label="73 right, 13 right aisle but wrong shelf, 14 wrong aisle"><i class="s0" style="flex:73">73</i><i class="s1" style="flex:13">13</i><i class="s2" style="flex:14">14</i></span></li><li class="stack"><span class="bar__label">GPT-5 mini</span><span class="stack__row" role="img" aria-label="68 right, 13 right aisle but wrong shelf, 19 wrong aisle"><i class="s0" style="flex:68">68</i><i class="s1" style="flex:13">13</i><i class="s2" style="flex:19">19</i></span></li><li class="stack"><span class="bar__label">One wide layer, trained</span><span class="stack__row" role="img" aria-label="52 right, 10 right aisle but wrong shelf, 38 wrong aisle"><i class="s0" style="flex:52">52</i><i class="s1" style="flex:10">10</i><i class="s2" style="flex:38">38</i></span></li><li class="stack"><span class="bar__label">Logistic regression, trained</span><span class="stack__row" role="img" aria-label="49 right, 13 right aisle but wrong shelf, 38 wrong aisle"><i class="s0" style="flex:49">49</i><i class="s1" style="flex:13">13</i><i class="s2" style="flex:38">38</i></span></li><li class="stack"><span class="bar__label">Claude Sonnet 4.5</span><span class="stack__row" role="img" aria-label="45 right, 42 right aisle but wrong shelf, 13 wrong aisle"><i class="s0" style="flex:45">45</i><i class="s1" style="flex:42">42</i><i class="s2" style="flex:13">13</i></span></li><li class="stack"><span class="bar__label">gpt-4.1-nano</span><span class="stack__row" role="img" aria-label="38 right, 15 right aisle but wrong shelf, 47 wrong aisle"><i class="s0" style="flex:38">38</i><i class="s1" style="flex:15">15</i><i class="s2" style="flex:47">47</i></span></li></ul>
-              <p class="chart__note">Claude Sonnet 4.5's unusual share of wrong shelves points at the strict answer format rather than the model, so its score is under review.</p>
-            </figure>
-            <p class="lesson">Small data favours simple models. With no data at all, big pretrained models win.</p>
-          </div>
-        </article>
-        <article class="part split part--next" id="part-5" aria-labelledby="part-5-title">
-          <div class="part__sign"><span class="part__num" aria-hidden="true">5</span><h3 id="part-5-title">Fine-tune a small LLM</h3></div>
-          <div class="part__body">
-            <p class="part__state">In progress: trained, not yet tested</p>
-            <p>The big LLMs know the world, but they have never seen this shop. So the last part takes a small open model, Llama 3.2 3B, and teaches it this shop's shelves from the 20,027 training products. I had planned to use gpt-4.1-nano, but OpenAI has since retired it.</p>
-            <p>Each product becomes one short lesson: a question, the listing, and the answer. The model reads all of it, but it's graded only on the category.</p>
-            <figure class="figure--example">
-              <div class="example">
-              <div class="example__read">
-                <p class="example__label">Read, not graded: 79 tokens</p>
-                <p>Which category does this product belong to?</p>
-                <p>Title: League of Legends Agony's Embrace Evelynn K/DA Skin Cosplay Shoes Lilac<br>Brand: Unknown<br>Description: Cosplay shoes inspired by Evelynn's Agony's Embrace K/DA skin from League of Legends.<br>Details: Made of artificial leather, purple color, processing time 5-7 days.</p>
-                <p>Category:</p>
-              </div>
-              <div class="example__graded">
-                <p class="example__label">Graded: 9 tokens, including the one that means "stop"</p>
-                <p>Apparel &amp; Accessories &gt; Costumes &amp; Accessories</p>
-              </div>
-            </div>
-            <figcaption class="chart__note">One real training product. Untrained Llama answered "Shoes". This shop files them under costumes.</figcaption>
-            </figure>
-            <ul class="findings">
-              <li><strong>It fits on a free GPU.</strong> Storing each number in 4 bits shrinks the model from 6.4 GB to 2.2 GB. LoRA then freezes all 3.2 billion of its numbers and trains 18 million new ones beside them. I drew where they plug in: <a href="../../notes/llama-in-pictures/">Llama 3.2 in pictures</a>.</li>
-              <li><strong>The starting score is 22.1%.</strong> That's Llama with no training on the 2,497 test products, allowed to answer only with one of the 141 category names.</li>
-              <li><strong>A small test came first.</strong> Before a long run, I checked that the setup could memorise 20 products. It went from 0 to 20 exact answers in 58 seconds.</li>
-            </ul>
-            <h4 class="part__sub" id="falling-loss">The run that looked healthy</h4>
-            <p>Then I made one number, the learning rate, 100 times smaller on purpose. The loss, which measures how wrong the model's guesses are, still fell on every one of the 25 passes. Nothing printed an error. And the model got 0 of 20 right.</p>
-            <figure class="chart ">
-              <figcaption>The loss fell on every pass, and the model got nothing right</figcaption>
-              <div class="plot" role="img" aria-label="Line chart of training loss over 25 passes on the same 20 products. With learning rate 0.0002 the loss drops from 2.17 to almost zero and the model gets 20 of 20 right. With learning rate 0.000002 it falls on every pass, from 2.80 to 1.70, and the model gets 0 of 20 right."><svg class="plot__wide" viewBox="0 0 720 360" aria-hidden="true"><line x1="28" x2="574" y1="308.0" y2="308.0" class="ax0"/><text x="18" y="313.0" text-anchor="end">0</text><line x1="28" x2="574" y1="209.3" y2="209.3" class="gr"/><text x="18" y="214.3" text-anchor="end">1</text><line x1="28" x2="574" y1="110.7" y2="110.7" class="gr"/><text x="18" y="115.7" text-anchor="end">2</text><line x1="28" x2="574" y1="12.0" y2="12.0" class="gr"/><text x="18" y="17.0" text-anchor="end">3</text><text x="28.0" y="332" text-anchor="middle">1</text><text x="119.0" y="332" text-anchor="middle">5</text><text x="232.8" y="332" text-anchor="middle">10</text><text x="346.5" y="332" text-anchor="middle">15</text><text x="460.2" y="332" text-anchor="middle">20</text><text x="574.0" y="332" text-anchor="middle">25</text><path d="M28.0,32.2 L50.8,34.5 L73.5,40.4 L96.2,47.2 L119.0,49.6 L141.8,54.9 L164.5,60.0 L187.2,62.7 L210.0,69.3 L232.8,71.1 L255.5,75.6 L278.2,81.2 L301.0,87.7 L323.8,90.3 L346.5,94.8 L369.2,96.2 L392.0,103.4 L414.8,108.4 L437.5,112.5 L460.2,115.9 L483.0,119.3 L505.8,124.0 L528.5,126.9 L551.2,134.2 L574.0,140.0" fill="none" stroke="#b3372c" stroke-width="3" stroke-linejoin="round"/><circle cx="28.0" cy="32.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="50.8" cy="34.5" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="73.5" cy="40.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="96.2" cy="47.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="119.0" cy="49.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="141.8" cy="54.9" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="164.5" cy="60.0" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="187.2" cy="62.7" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="210.0" cy="69.3" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="232.8" cy="71.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="255.5" cy="75.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="278.2" cy="81.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="301.0" cy="87.7" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="323.8" cy="90.3" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="346.5" cy="94.8" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="369.2" cy="96.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="392.0" cy="103.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="414.8" cy="108.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="437.5" cy="112.5" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="460.2" cy="115.9" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="483.0" cy="119.3" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="505.8" cy="124.0" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="528.5" cy="126.9" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="551.2" cy="134.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="574.0" cy="140.0" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><path d="M28.0,93.6 L50.8,195.8 L73.5,258.7 L96.2,286.5 L119.0,293.8 L141.8,295.9 L164.5,303.6 L187.2,306.9 L210.0,304.8 L232.8,307.8 L255.5,307.9 L278.2,307.9 L301.0,307.9 L323.8,308.0 L346.5,308.0 L369.2,308.0 L392.0,308.0 L414.8,308.0 L437.5,308.0 L460.2,308.0 L483.0,308.0 L505.8,308.0 L528.5,308.0 L551.2,308.0 L574.0,308.0" fill="none" stroke="#1e4fb4" stroke-width="3" stroke-linejoin="round"/><circle cx="28.0" cy="93.6" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="50.8" cy="195.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="73.5" cy="258.7" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="96.2" cy="286.5" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="119.0" cy="293.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="141.8" cy="295.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="164.5" cy="303.6" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="187.2" cy="306.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="210.0" cy="304.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="232.8" cy="307.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="255.5" cy="307.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="278.2" cy="307.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="301.0" cy="307.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="323.8" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="346.5" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="369.2" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="392.0" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="414.8" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="437.5" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="460.2" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="483.0" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="505.8" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="528.5" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="551.2" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="574.0" cy="308.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><text x="588" y="139" class="b">0 of 20 right</text><text x="588" y="159">rate 0.000002</text><text x="588" y="290" class="b">20 of 20 right</text><text x="588" y="310">rate 0.0002</text><text x="301" y="356" text-anchor="middle">Passes over the 20 products</text></svg><svg class="plot__tall" viewBox="0 0 340 330" aria-hidden="true"><line x1="24" x2="330" y1="278.0" y2="278.0" class="ax0"/><text x="14" y="283.0" text-anchor="end">0</text><line x1="24" x2="330" y1="189.3" y2="189.3" class="gr"/><text x="14" y="194.3" text-anchor="end">1</text><line x1="24" x2="330" y1="100.7" y2="100.7" class="gr"/><text x="14" y="105.7" text-anchor="end">2</text><line x1="24" x2="330" y1="12.0" y2="12.0" class="gr"/><text x="14" y="17.0" text-anchor="end">3</text><text x="24.0" y="302" text-anchor="middle">1</text><text x="75.0" y="302" text-anchor="middle">5</text><text x="138.8" y="302" text-anchor="middle">10</text><text x="202.5" y="302" text-anchor="middle">15</text><text x="266.2" y="302" text-anchor="middle">20</text><text x="330.0" y="302" text-anchor="middle">25</text><path d="M24.0,30.1 L36.8,32.2 L49.5,37.5 L62.2,43.6 L75.0,45.8 L87.8,50.6 L100.5,55.1 L113.2,57.6 L126.0,63.5 L138.8,65.2 L151.5,69.1 L164.2,74.2 L177.0,80.1 L189.8,82.4 L202.5,86.4 L215.2,87.6 L228.0,94.1 L240.8,98.7 L253.5,102.3 L266.2,105.4 L279.0,108.4 L291.8,112.6 L304.5,115.2 L317.2,121.8 L330.0,127.0" fill="none" stroke="#b3372c" stroke-width="3" stroke-linejoin="round"/><circle cx="24.0" cy="30.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="36.8" cy="32.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="49.5" cy="37.5" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="62.2" cy="43.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="75.0" cy="45.8" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="87.8" cy="50.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="100.5" cy="55.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="113.2" cy="57.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="126.0" cy="63.5" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="138.8" cy="65.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="151.5" cy="69.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="164.2" cy="74.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="177.0" cy="80.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="189.8" cy="82.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="202.5" cy="86.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="215.2" cy="87.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="228.0" cy="94.1" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="240.8" cy="98.7" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="253.5" cy="102.3" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="266.2" cy="105.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="279.0" cy="108.4" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="291.8" cy="112.6" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="304.5" cy="115.2" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="317.2" cy="121.8" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><circle cx="330.0" cy="127.0" r="4" fill="#b3372c" stroke="#fff" stroke-width="1.5"/><path d="M24.0,85.3 L36.8,177.2 L49.5,233.7 L62.2,258.7 L75.0,265.2 L87.8,267.2 L100.5,274.0 L113.2,277.0 L126.0,275.1 L138.8,277.8 L151.5,277.9 L164.2,277.9 L177.0,277.9 L189.8,278.0 L202.5,278.0 L215.2,278.0 L228.0,278.0 L240.8,278.0 L253.5,278.0 L266.2,278.0 L279.0,278.0 L291.8,278.0 L304.5,278.0 L317.2,278.0 L330.0,278.0" fill="none" stroke="#1e4fb4" stroke-width="3" stroke-linejoin="round"/><circle cx="24.0" cy="85.3" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="36.8" cy="177.2" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="49.5" cy="233.7" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="62.2" cy="258.7" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="75.0" cy="265.2" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="87.8" cy="267.2" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="100.5" cy="274.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="113.2" cy="277.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="126.0" cy="275.1" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="138.8" cy="277.8" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="151.5" cy="277.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="164.2" cy="277.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="177.0" cy="277.9" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="189.8" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="202.5" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="215.2" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="228.0" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="240.8" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="253.5" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="266.2" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="279.0" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="291.8" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="304.5" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="317.2" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><circle cx="330.0" cy="278.0" r="4" fill="#1e4fb4" stroke="#fff" stroke-width="1.5"/><text x="330" y="46" text-anchor="end" class="b">0 of 20 right</text><text x="330" y="65" text-anchor="end">rate 0.000002</text><text x="330" y="232" text-anchor="end" class="b">20 of 20 right</text><text x="330" y="251" text-anchor="end">rate 0.0002</text><text x="177" y="326" text-anchor="middle">Passes over the 20 products</text></svg></div>
-              <p class="chart__note">Training loss for the same model on the same 20 products. Only the learning rate is different.</p>
-            </figure>
-            <p>Loss depends on how much probability the model gives the right answer. That can rise on every pass and still lose to another word. The steps went the right way, but they were far too small to get there in 25 passes.</p>
-            <p class="lesson">A falling loss says the model is changing. Only its answers say whether it can do the job.</p>
-            <h4 class="part__sub">Where it stands</h4>
-            <p>The full run on all 20,027 products is finished: two passes in 81 minutes on a free Colab GPU. Next is the exam. The trained model files the 2,497 test products once, and so does a much cheaper method, logistic regression on embeddings. Both scores go here, whichever wins, and the notebook goes on GitHub with them.</p>
-          </div>
-        </article>
-    </section>
-
-    <section class="section split" id="results" aria-labelledby="results-title">
-      <h2 id="results-title">The scoreboard</h2>
-      <figure class="chart ">
-              <figcaption>Every model so far</figcaption>
-              <h3 class="chart__group">Scored on all 2,497 test products</h3>
-              <ul class="bars bars--small">
-                <li class="bar is-best"><span class="bar__label">One wide hidden layer with dropout</span><span class="bar__track"><span class="bar__fill" style="width:53.50%"></span></span><span class="bar__value">53.5%</span></li>
-                <li class="bar "><span class="bar__label">8 layers with skip connections, LayerNorm and dropout</span><span class="bar__track"><span class="bar__fill" style="width:49.90%"></span></span><span class="bar__value">49.9%</span></li>
-                <li class="bar "><span class="bar__label">Logistic regression</span><span class="bar__track"><span class="bar__fill" style="width:49.80%"></span></span><span class="bar__value">49.8%</span></li>
-                <li class="bar "><span class="bar__label">Network with no hidden layers</span><span class="bar__track"><span class="bar__fill" style="width:49.00%"></span></span><span class="bar__value">49.0%</span></li>
-                <li class="bar "><span class="bar__label">XGBoost</span><span class="bar__track"><span class="bar__fill" style="width:48.40%"></span></span><span class="bar__value">48.4%</span></li>
-                <li class="bar "><span class="bar__label">Random forest</span><span class="bar__track"><span class="bar__fill" style="width:46.30%"></span></span><span class="bar__value">46.3%</span></li>
-                <li class="bar "><span class="bar__label">The course's 8-layer network</span><span class="bar__track"><span class="bar__fill" style="width:25.50%"></span></span><span class="bar__value">25.5%</span></li>
-                <li class="bar "><span class="bar__label">Llama 3.2 3B before any training</span><span class="bar__track"><span class="bar__fill" style="width:22.10%"></span></span><span class="bar__value">22.1%</span></li>
-                <li class="bar "><span class="bar__label">Always the most common category</span><span class="bar__track"><span class="bar__fill" style="width:2.00%"></span></span><span class="bar__value">2.0%</span></li>
-                <li class="bar "><span class="bar__label">Random guess</span><span class="bar__track"><span class="bar__fill" style="width:0.80%"></span></span><span class="bar__value">0.8%</span></li>
-                <li class="bar is-next"><span class="bar__label">Llama 3.2 3B, fine-tuned</span><span class="bar__track"><span class="bar__fill"></span></span><span class="bar__value">test is next</span></li>
-              </ul>
-              <h3 class="chart__group">No training, checked on only 100 products</h3>
-              <ul class="bars bars--small">
-                <li class="bar is-rough"><span class="bar__label">Gemini 2.5 Flash</span><span class="bar__track"><span class="bar__fill" style="width:73.00%"></span></span><span class="bar__value">73%</span></li>
-                <li class="bar is-rough"><span class="bar__label">GPT-5 mini</span><span class="bar__track"><span class="bar__fill" style="width:68.00%"></span></span><span class="bar__value">68%</span></li>
-                <li class="bar is-rough"><span class="bar__label">Claude Sonnet 4.5, under review</span><span class="bar__track"><span class="bar__fill" style="width:45.00%"></span></span><span class="bar__value">45%</span></li>
-                <li class="bar is-rough"><span class="bar__label">gpt-4.1-nano</span><span class="bar__track"><span class="bar__fill" style="width:38.00%"></span></span><span class="bar__value">38%</span></li>
-              </ul>
-              <p class="chart__note">Share of products put on exactly the right shelf, out of 141. The 100-product scores carry about ±10 points of noise.</p>
-            </figure>
-    </section>
-
-    <section class="section split" id="fixes" aria-labelledby="fixes-title">
-      <h2 id="fixes-title">What went wrong, and what fixed it</h2>
-      <dl class="fixes">
+      <section class="step" id="engineers" aria-labelledby="engineers-title">
+        <h2 id="engineers-title">For engineers</h2>
+        <ul class="links">
+          <li><a href="https://github.com/raghu619/catalog-curation">Code and notebooks on GitHub</a><span>Steps 1 to 4. The notebook for step 5 follows with its test scores.</span></li>
+          <li><a href="https://huggingface.co/datasets/raghu619/shopify_category_lite">The cleaned dataset on Hugging Face</a><span>25,022 products in 141 categories, with every rewritten label.</span></li>
+        </ul>
+        <details>
+          <summary>Every score, on 2,497 test products</summary>
+          <div class="more-info"><ul class="bars small"><li class="bar good"><span>One wide hidden layer with dropout</span><span class="bar__track"><span class="bar__fill" style="width:53.50%"></span></span><span class="bar__value">53.5%</span></li><li class="bar "><span>8 layers with skip connections, LayerNorm and dropout</span><span class="bar__track"><span class="bar__fill" style="width:49.90%"></span></span><span class="bar__value">49.9%</span></li><li class="bar "><span>Logistic regression</span><span class="bar__track"><span class="bar__fill" style="width:49.80%"></span></span><span class="bar__value">49.8%</span></li><li class="bar "><span>Network with no hidden layers</span><span class="bar__track"><span class="bar__fill" style="width:49.00%"></span></span><span class="bar__value">49.0%</span></li><li class="bar "><span>XGBoost</span><span class="bar__track"><span class="bar__fill" style="width:48.40%"></span></span><span class="bar__value">48.4%</span></li><li class="bar "><span>Random forest</span><span class="bar__track"><span class="bar__fill" style="width:46.30%"></span></span><span class="bar__value">46.3%</span></li><li class="bar "><span>The course's 8-layer network</span><span class="bar__track"><span class="bar__fill" style="width:25.50%"></span></span><span class="bar__value">25.5%</span></li><li class="bar "><span>Llama 3.2 3B before any training</span><span class="bar__track"><span class="bar__fill" style="width:22.10%"></span></span><span class="bar__value">22.1%</span></li><li class="bar "><span>Always the most common category</span><span class="bar__track"><span class="bar__fill" style="width:2.00%"></span></span><span class="bar__value">2.0%</span></li><li class="bar "><span>Random guess</span><span class="bar__track"><span class="bar__fill" style="width:0.80%"></span></span><span class="bar__value">0.8%</span></li></ul></div>
+        </details>
+        <details>
+          <summary>What went wrong, and what fixed it</summary>
+          <div class="more-info"><dl>
           <div class="fix">
             <dt>The data contained the answer<span>A candidate-categories field held the correct category for every product.</span></dt>
             <dd>Removed it before training, so every score measures reading the listing, not looking up the answer.</dd>
@@ -331,31 +182,21 @@
             <dt>Notebooks hide state<span>Re-running one cell once broke a results table.</span></dt>
             <dd>Every published notebook is re-run top to bottom, and LLM answers are saved, so a re-run never pays twice.</dd>
           </div>
-        </dl>
-    </section>
-
-    <section class="section split" id="code" aria-labelledby="code-title">
-      <h2 id="code-title">Code, data and tools</h2>
-      <div>
-        <ul class="links">
-          <li><a href="https://github.com/raghu619/catalog-curation">Code and notebooks on GitHub</a><span>The first four notebooks, every chart, and the write-up for each part.</span></li>
-          <li><a href="https://github.com/raghu619/catalog-curation/blob/main/04_nn_and_untuned_llm.ipynb">Part 4 notebook</a><span>Neural networks built step by step, then LLMs with no training.</span></li>
-          <li><a href="https://huggingface.co/datasets/raghu619/shopify_category_lite">The curated dataset on Hugging Face</a><span>25,022 products in 141 categories, with the LLM rewrite of every listing. Apache-2.0.</span></li>
-        </ul>
-        <p class="stack">Built with Python, pandas, scikit-learn, XGBoost and PyTorch. The OpenAI API (Batch API, structured outputs, prompt caching) and OpenRouter for the LLMs. Hugging Face Transformers, TRL, PEFT and bitsandbytes to fine-tune Llama 3.2 3B on a Colab T4 GPU.</p>
-      </div>
-    </section>
+        </dl></div>
+        </details>
+        <details>
+          <summary>Tools</summary>
+          <div class="more-info"><p>Python, pandas, scikit-learn, XGBoost and PyTorch. The OpenAI API (Batch API, structured outputs, prompt caching) and OpenRouter. Hugging Face Transformers, TRL, PEFT and bitsandbytes for the fine-tuning, on a Colab T4 GPU.</p></div>
+        </details>
+      </section>
+    </div>
   </main>
 
   <footer class="night end">
     <div class="wrap">
-      <div class="end__grid">
-        <h2>Questions, or a better way to do this?</h2>
-        <p class="end__links"><a class="button" href="https://www.linkedin.com/in/raghvendra-rao-koduri-6b339595/">Message me on LinkedIn</a><a href="../../#work">See my other work</a></p>
-      </div>
-      <p class="end__small">Raghvendra Rao Koduri, 2026</p>
+      <h2>Questions, or a better way to do this?</h2>
+      <p class="end__links"><a class="button" href="https://www.linkedin.com/in/raghvendra-rao-koduri-6b339595/">Message me on LinkedIn</a><a href="../../#projects">See my other projects</a></p>
     </div>
   </footer>
-  <script src="../../shelve.js" defer></script>
 </body>
 </html>
