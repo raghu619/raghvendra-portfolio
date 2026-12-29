@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catalogue curation | Raghvendra Rao Koduri</title>
-  <meta name="description" content="Can a model file a messy product listing on the right shelf? Five parts on 25,022 real Shopify products: data curation, an LLM rewrite, classic baselines, neural networks and LLMs with no training. Fine-tuning is next.">
+  <meta name="description" content="Can a model file a messy product listing on the right shelf? Five parts on 25,022 real Shopify products: data curation, an LLM rewrite, classic baselines, neural networks, LLMs with no training, and fine-tuning a small LLM (in progress).">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Catalogue curation: filing real product listings into 141 categories">
   <meta property="og:description" content="From data cleaning to neural networks and LLMs, measured on 25,022 real Shopify products.">
@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://raghvendra-rao-koduri.vercel.app/assets/catalog-curation/og-catalog-curation.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Catalogue curation: can a model put a messy product listing on the right shelf? Parts 1 to 4 done, fine-tuning next.">
+  <meta property="og:image:alt" content="Catalogue curation: can a model put a messy product listing on the right shelf? Parts 1 to 4 done, fine-tuning in progress.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f1f3f5">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -35,9 +35,9 @@
     <main id="main">
       <p class="breadcrumb"><a href="../../#work">Work</a> / Catalogue curation</p>
       <h1>Catalogue curation</h1>
-      <p class="dek">Can a model read a messy product listing and put it on the right shelf? Five experiments on 25,022 real Shopify products and 141 categories, from cleaning the data to asking LLMs.</p>
+      <p class="dek">Can a model read a messy product listing and put it on the right shelf? Five experiments on 25,022 real Shopify products and 141 categories, from cleaning the data to fine-tuning an LLM.</p>
       <div class="status">
-        <span class="status__state">In progress: parts 1 to 4 done, fine-tuning next</span>
+        <span class="status__state">In progress: parts 1 to 4 done, part 5 trained and not yet tested</span>
         <a href="https://github.com/raghu619/catalog-curation">Code and notebooks on GitHub</a>
         <a href="https://huggingface.co/datasets/raghu619/shopify_category_lite">Dataset on Hugging Face</a>
       </div>
@@ -130,7 +130,7 @@
         <div class="measure">
           <p>In an earlier project, <a href="https://github.com/raghu619/stylesense-rag">StyleSense</a>, I built a shopping assistant that filters products by budget, category and gender before it searches. It worked because the catalogue was synthetic and every product carried a clean category. Real catalogues don't.</p>
           <p>So this project asks where category data comes from, and whether a model can fill it in: read a product's title and description, and pick its category from 141, such as Home &amp; Garden &gt; Decor.</p>
-          <p><strong>How it's measured:</strong> every trained model is scored once on 2,497 products it never saw during training, by the share it puts in exactly the right category. For scale, a random guess gets 0.8% and always picking the most common category gets 2.0%. The LLM results so far come from a 100-product check, which carries about ±10 points of noise.</p>
+          <p><strong>How it's measured:</strong> every trained model is scored once on 2,497 products it never saw during training, by the share it puts in exactly the right category. For scale, a random guess gets 0.8% and always picking the most common category gets 2.0%. Part 4's LLM results come from a 100-product check, which carries about ±10 points of noise.</p>
         </div>
       </section>
 
@@ -142,7 +142,7 @@
           <li><a class="aisle-sign" href="#part-2"><span class="aisle-sign__num">2</span><span class="aisle-sign__label">Rewrite every listing with an LLM</span></a></li>
           <li><a class="aisle-sign" href="#part-3"><span class="aisle-sign__num">3</span><span class="aisle-sign__label">Set the bar with classic models</span></a></li>
           <li><a class="aisle-sign" href="#part-4"><span class="aisle-sign__num">4</span><span class="aisle-sign__label">Neural networks and LLMs with no training</span></a></li>
-          <li><a class="aisle-sign aisle-sign--next" href="#part-5"><span class="aisle-sign__num">5</span><span class="aisle-sign__label">Fine-tune a small LLM (next)</span></a></li>
+          <li><a class="aisle-sign aisle-sign--next" href="#part-5"><span class="aisle-sign__num">5</span><span class="aisle-sign__label">Fine-tune a small LLM (in progress)</span></a></li>
         </ol>
 
         <article class="part" id="part-1" aria-labelledby="part-1-title">
@@ -215,8 +215,43 @@
         </article>
 
         <article class="part part--next" id="part-5" aria-labelledby="part-5-title">
-          <div class="part__head"><span class="part__num" aria-hidden="true">5</span><h3 id="part-5-title">Fine-tune a small LLM (next)</h3></div>
-          <p class="measure">Next I fine-tune gpt-4.1-nano on the 20,027 training products. Can a small model that learns this catalogue's conventions close the gap from 38% to the 73% of a big model that only knows the world?</p>
+          <div class="part__head"><span class="part__num" aria-hidden="true">5</span><h3 id="part-5-title">Fine-tune a small LLM (in progress)</h3></div>
+          <div class="measure">
+            <p>The big LLMs know the world, but they have never seen this shop. So the last part takes a small open model, Llama 3.2 3B, and teaches it this shop's shelves from the 20,027 training products. I had planned to use gpt-4.1-nano, but OpenAI has since retired it.</p>
+            <p>Each product becomes one short lesson: a question, the listing, and the answer. The model reads all of it, but it's graded only on the category.</p>
+          </div>
+          <figure class="figure figure--example">
+            <div class="example">
+              <div class="example__read">
+                <p class="example__label">Read, not graded: 79 tokens</p>
+                <p>Which category does this product belong to?</p>
+                <p>Title: League of Legends Agony's Embrace Evelynn K/DA Skin Cosplay Shoes Lilac<br>Brand: Unknown<br>Description: Cosplay shoes inspired by Evelynn's Agony's Embrace K/DA skin from League of Legends.<br>Details: Made of artificial leather, purple color, processing time 5-7 days.</p>
+                <p>Category:</p>
+              </div>
+              <div class="example__graded">
+                <p class="example__label">Graded: 9 tokens, including the one that means "stop"</p>
+                <p>Apparel &amp; Accessories &gt; Costumes &amp; Accessories</p>
+              </div>
+            </div>
+            <figcaption>One real training product. Untrained Llama answered "Shoes". This shop files them under costumes.</figcaption>
+          </figure>
+          <ul class="findings">
+            <li><strong>It fits on a free GPU.</strong> Storing each number in 4 bits shrinks the model from 6.4 GB to 2.2 GB. LoRA then freezes all 3.2 billion of its numbers and trains 18 million new ones beside them. I drew where they plug in: <a href="../../notes/llama-in-pictures/">Llama 3.2 in pictures</a>.</li>
+            <li><strong>The starting score is 22.1%.</strong> That's Llama with no training on the 2,497 test products, allowed to answer only with one of the 141 category names.</li>
+            <li><strong>A small test came first.</strong> Before a long run, I checked that the setup could memorise 20 products. It went from 0 to 20 exact answers in 58 seconds.</li>
+          </ul>
+          <h4 class="part__sub" id="falling-loss">The run that looked healthy</h4>
+          <div class="measure">
+            <p>Then I made one number, the learning rate, 100 times smaller on purpose. The loss, which measures how wrong the model's guesses are, still fell on every one of the 25 passes. Nothing printed an error. And the model got 0 of 20 right.</p>
+            <p>Loss depends on how much probability the model gives the right answer. That can rise on every pass and still lose to another word. The steps went the right way, but they were far too small to get there in 25 passes.</p>
+          </div>
+          <figure class="figure">
+            <div class="figure__frame"><a class="figure__zoom" href="../../assets/catalog-curation/part5_learning_rate.png"><img src="../../assets/catalog-curation/part5_learning_rate.png" width="3000" height="1600" loading="lazy" alt="Line chart of training loss over 25 passes on the same 20 products. With learning rate 0.0002 the loss drops from 2.17 to almost zero and the model gets 20 of 20 right. With learning rate 0.000002 the loss falls on every pass, from 2.80 to 1.70, and the model gets 0 of 20 right."></a></div>
+            <figcaption>Same model, same 20 products. Only the learning rate is different.</figcaption>
+          </figure>
+          <p class="lesson">A falling loss says the model is changing. Only its answers say whether it can do the job.</p>
+          <h4 class="part__sub">Where it stands</h4>
+          <p class="measure">The full run on all 20,027 products is finished: two passes in 81 minutes on a free Colab GPU. Next is the exam. The trained model files the 2,497 test products once, and so does a much cheaper method, logistic regression on embeddings. Both scores go here, whichever wins, and the notebook goes on GitHub with them.</p>
         </article>
       </section>
 
@@ -224,7 +259,7 @@
         <h2 id="results-title">Every model on one chart</h2>
         <figure class="figure">
           <div class="figure__frame"><a class="figure__zoom" href="../../assets/catalog-curation/part4_final_results.png"><img src="../../assets/catalog-curation/part4_final_results.png" width="2396" height="1654" loading="lazy" alt="Horizontal bar chart of every model: Gemini 2.5 Flash 73% and GPT-5 mini 68% with no training on 100 products; 1 wide hidden layer 53.5%, 8 fixed layers 49.9%, logistic regression 49.8%, no hidden layers 49.0%, XGBoost 48.4%, random forest 46.3%; Claude Sonnet 4.5 45% and gpt-4.1-nano 38% with no training; the course's 8-layer network 25.5%; most common category 2.0%; random guess 0.8%."></a></div>
-          <figcaption>Striped bars are LLMs with no training, checked on 100 products. Everything else is scored on all 2,497 test products.</figcaption>
+          <figcaption>Striped bars are LLMs with no training, checked on 100 products. Everything else is scored on all 2,497 test products. Part 5 joins this chart after its exam.</figcaption>
         </figure>
         <div class="table-wrap">
           <table class="results">
@@ -241,6 +276,8 @@
               <tr><td>XGBoost</td><td class="num">48.4%</td></tr>
               <tr><td>Random forest</td><td class="num">46.3%</td></tr>
               <tr><td>The course's 8-layer network</td><td class="num">25.5%</td></tr>
+              <tr class="group"><td colspan="2">No training, scored on 2,497 test products</td></tr>
+              <tr><td>Llama 3.2 3B, where part 5 starts</td><td class="num">22.1%</td></tr>
               <tr class="group"><td colspan="2">No training, checked on 100 products</td></tr>
               <tr class="is-best"><td>Gemini 2.5 Flash</td><td class="num">73%</td></tr>
               <tr><td>GPT-5 mini</td><td class="num">68%</td></tr>
@@ -286,6 +323,10 @@
             <dd>Put the fixed text first so OpenAI caches it: 69% cheaper per call, and cheaper than the Batch API for this job.</dd>
           </div>
           <div class="fix">
+            <dt>A test that measured format, not knowledge<span>Asked freely about 100 products, untrained Llama never wrote one of the 141 category names.</span></dt>
+            <dd>At each step it may now pick only tokens that lead to a real name. The same model then got 25 of the same 100 products right.</dd>
+          </div>
+          <div class="fix">
             <dt>Notebooks hide state<span>Re-running one cell once broke a results table.</span></dt>
             <dd>Every published notebook is re-run top to bottom, and LLM answers are saved, so a re-run never pays twice.</dd>
           </div>
@@ -294,7 +335,7 @@
 
       <section class="section" id="tools" aria-labelledby="tools-title">
         <h2 id="tools-title">Tools</h2>
-        <p class="stack">Python, pandas, scikit-learn, XGBoost and PyTorch for the models. The OpenAI API (Batch API, structured outputs, prompt caching) and OpenRouter for the LLMs. Hugging Face Datasets to publish the data, matplotlib for every chart, and Jupyter notebooks for each part.</p>
+        <p class="stack">Python, pandas, scikit-learn, XGBoost and PyTorch for the models. The OpenAI API (Batch API, structured outputs, prompt caching) and OpenRouter for the LLMs. Hugging Face Transformers, TRL, PEFT and bitsandbytes to fine-tune Llama 3.2 3B on a Colab T4 GPU. Hugging Face Datasets to publish the data, matplotlib for every chart, and Jupyter notebooks for each part.</p>
       </section>
 
       <section class="section" id="code" aria-labelledby="code-title">
