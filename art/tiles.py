@@ -79,4 +79,36 @@ elif name=="word":
     block("Black",-2.05,0,1.7,wt,ik,rot=4); block("phone",-.2,0,1.8,wt,ik,rot=-3); block("case",1.62,0,1.6,wt,ik,rot=3)
     e=block("Electronics",.35,1.5,2.9,M["mango"],ik,rot=0); e.rotation_euler[1]=math.radians(-7)
     key(980,(0,0,1)); camera((0,-13,2.3),(-.1,0,1.18),62); w_,h_=1400,1050
+elif name in("results","story"):
+    # two blocks drawn to scale, products right out of 100. results: my first network and trained Llama. story: Llama before and after training
+    stage(CO["lilac"],3.2); X=2.35 if name=="results" else 0; U=2.75/76
+    def col(x,v,m,cap,w=1.75):
+        b=slab(rbox(w,v*U,.12),1.5,m,.06); b.location=(x,.1,0); top=v*U
+        text(str(v),x,-.67,top-(.52 if v>30 else v*U/2+.02),.98 if v>30 else .74,M["white"],.02,bev=.004)
+        if v>30: text(cap,x,-.67,top-1.17,.31,M["white"],.012,bev=.002)
+        return top
+    a=col(X-1.15,26 if name=="results" else 22,M["coral"],""); z=col(X+.75,76,M["cobalt"],"of 100")
+    wool=mat("wool","#fffaf0",.95); skin=mat("skin","#f3dfc4",.8); dark=mat("dark","#1c2136",.25,coat=.5)
+    L=bpy.data.objects.new("L",None); bpy.context.collection.objects.link(L)
+    def ball(x,y,q,rx,ry,rz,m,rot=(0,0,0)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1,location=(x,y,q),segments=48,ring_count=24); o=bpy.context.object; o.scale=(rx,ry,rz); o.rotation_euler=[math.radians(k) for k in rot]; bpy.ops.object.shade_smooth(); o.data.materials.append(m); o.parent=L; return o
+    for lx in (-.33,.33):
+        for ly in (-.15,.15): o=lathe(lx,ly,0,rprof([(0,0),(.082,0),(.082,.09),(.075,.1),(.085,.62),(0,.62)],.02),skin); o.parent=L; ball(lx,ly,.03,.088,.088,.05,dark); ball(lx,ly,.47,.13,.13,.17,wool)
+    ball(0,0,.78,.55,.33,.32,wool)
+    import random; random.seed(4)
+    for i in range(46):
+        t=random.uniform(0,2*math.pi); u=random.uniform(-.75,.95); r=math.sqrt(1-u*u); ball(.5*r*math.cos(t),.29*r*math.sin(t),.78+.27*u,.135,.125,.12,wool)
+    for i in range(9): k=i/8; ball(-.40-.14*k,0,.92+.66*k,.185-.045*k,.175-.045*k,.13,wool)
+    ball(-.62,0,1.70,.17,.155,.16,wool); ball(-.70,0,1.66,.17,.125,.125,skin); ball(-.84,0,1.61,.105,.09,.085,skin)
+    for k in range(5): ball(-.54+.03*k,-.07+.035*k,1.84+.012*(k%2),.075,.07,.065,wool)
+    for ly in (-.1,.1): ball(-.52,ly,1.95,.045,.03,.145,skin,(12 if ly<0 else -12,14,0)); ball(-.545,ly*1.05,1.95,.022,.018,.1,M["pink"],(12 if ly<0 else -12,14,0)); ball(-.765,ly*1.12,1.715,.03,.02,.036,dark); ball(-.775,ly*1.28,1.728,.009,.007,.01,M["white"])
+    ball(-.935,-.03,1.635,.012,.012,.014,dark); ball(-.935,.03,1.635,.012,.012,.014,dark)
+    ball(.55,0,.95,.12,.11,.13,wool); ball(.61,0,1.0,.08,.08,.09,wool)
+    g=ball(.1,0,.86,.36,.365,.285,M["mango"]); ball(.1,0,.865,.27,.372,.29,M["coral"])
+    ring(-.47,0,1.18,.165,.03,M["coral"],(0,18,0)).parent=L
+    c=carton(.1,-.02,1.13,"tex/front_en.png",rot=.5,s=.4); c.parent=L
+    L.location=(X+.8,.05,z); L.rotation_euler[2]=math.radians(24); L.scale=(.98,)*3
+    key(900,(X,0,1.9))
+    if name=="results": camera((-.15,-16,3.3),(-.15,0,2.28),47); w_,h_=2200,1050
+    else: camera((0,-16,3.3),(-.12,0,2.38),61); w_,h_=1800,1050
 render(out,int(w_*scale),int(h_*scale),samples)
