@@ -486,6 +486,15 @@ p { margin: 0 0 1.1em; }
 
 /* ---------- Responsive ---------- */
 
+@media (min-width: 1040px) and (max-height: 860px) {
+  .hero .site-header { padding: 1rem 0 0.85rem; }
+  .hero h1 { font-size: clamp(2.3rem, 7.4vh, 4.3rem); }
+  .hero__top { padding: 1.4rem 0 1.3rem; }
+  .wall__bar { padding-top: 0.85rem; }
+  .wall__stage { margin-top: 0.9rem; }
+  .wall__foot { margin-top: 0.5rem; }
+}
+
 @media (max-width: 860px) {
   .shelve__grid { grid-template-columns: 1fr; }
   .tags { grid-auto-flow: column; grid-auto-columns: minmax(14rem, 78%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; }

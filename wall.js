@@ -30,7 +30,9 @@
     });
     var total = cols.reduce(function (s, c) { return s + c; }, 0);
     var colW = phone ? 0 : (W - gap * (cols.length - 1)) / total;
-    var cellH = phone ? (W < 700 ? 27 : 36) : Math.max(34, Math.min(colW * 1.02, 52));
+    // On a laptop, size the shelves so the whole wall and its count fit in the first screen.
+    var room = (window.innerHeight - canvas.getBoundingClientRect().top - window.scrollY - 100) / rows;
+    var cellH = phone ? (W < 700 ? 27 : 36) : Math.max(31, Math.min(room, colW * 1.02, 52));
     var signH = phone ? 21 : 27, floorH = rows * cellH + signH + (phone ? 9 : 0), first = 0, start = [];
     D.aisles.forEach(function (a) { start.push(first); first += a[2].length; });
     cells = []; bays = []; signs.textContent = ""; signs.classList.toggle("is-tight", !phone && colW < 41);
